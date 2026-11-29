@@ -128,16 +128,26 @@ window.KSANHUB_SCREENS = {
    "frame": "browser",
    "real": true,
    "url": "https://ksan1333.github.io/ap-lab/#/lab/network",
-   "note": "「次へ」でパケットを 1 つずつ進めたところです（公開しているページそのもの）"
+   "note": "「次へ」でパケットを 1 つずつ進めたところです。左に実験室の一覧と手順、右にステップの詳細（公開しているページそのもの）"
   },
   {
-   "title": "スマホ（演習）",
+   "title": "インターネット実験室（シーケンス）",
+   "src": "screens/ap-lab-4.webp",
+   "w": 1600,
+   "h": 1000,
+   "frame": "browser",
+   "real": true,
+   "url": "https://ksan1333.github.io/ap-lab/#/lab/network",
+   "note": "ここまでのやり取りを時間の順に並べた図に切り替えたところです（公開しているページそのもの）"
+  },
+  {
+   "title": "スマホ（インターネット実験室）",
    "src": "screens/ap-lab-3.webp",
    "w": 780,
    "h": 1688,
    "frame": "phone",
    "real": true,
-   "note": "公開しているページをスマホの幅で見たところです"
+   "note": "公開しているページをスマホの幅で見たところです（再生の操作は画面の下に残ります）"
   }
  ],
  "ksanhub-web": [
