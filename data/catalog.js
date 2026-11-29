@@ -153,21 +153,20 @@ window.KSANHUB_CATALOG = {
   {
    "id": "ksanhub-android",
    "name": "KsanHub（Android 版）",
-   "tagline": "スマホから自作アプリの APK を入れる・更新する、Web アプリを AWS に配置する、Basho をバックアップする",
+   "tagline": "スマホから自作アプリの APK を入れる・更新する、Web アプリの配置が最新かを見る、Basho をバックアップする",
    "kind": "android",
    "group": "android",
    "color": "#253049",
    "features": [
-    "アプリ一覧・プロジェクト一覧・バックアップ・設定の 4 画面。一覧は PC 版と同じ catalog.json を GitHub から読む",
+    "アプリ一覧・バックアップ・設定の 3 画面。一覧は PC 版と同じ catalog.json を GitHub から読む（終了したプロジェクトは一覧のいちばん下）",
     "Android アプリの APK を GitHub の Release から取り、SHA-256 を照合してインストール・更新（KsanHub 自身も）",
-    "Web アプリを AWS に配置（AWS の CodeBuild が PC・CloudShell と同じ配置スクリプトを動かす）。配置が最新かも確かめる",
+    "Web アプリの配置が最新かを確かめる（配置先の build.json と GitHub を比べる。配置そのものは PC の KsanHub で行う）",
     "Basho（Web版）の AWS のデータをスマホのフォルダーに写す・AWS に戻す"
    ],
    "stack": [
     "Kotlin",
     "Jetpack Compose",
-    "AWS CodeBuild",
-    "AWS Lambda"
+    "OkHttp"
    ],
    "details": [
     "APK は公開の Ksan1333/KsanHubAndroid-releases。自身の更新を確かめるのはボタンを押したときだけ。トークンと鍵は端末の Keystore で暗号化して保存する。",
@@ -177,7 +176,7 @@ window.KSANHUB_CATALOG = {
    "spec": {
     "env": "Android 8.0 以上",
     "need": "GitHub のトークン（classic・repo）。KsanHub に「この提供元のアプリを許可」",
-    "optional": "AWS に配置するとき：CloudShell で aws/setup-android-deploy.sh を 1 回動かして作るスマホ用の鍵",
+    "optional": "Basho（Web版）のバックアップにはオーナーの鍵と端末の保存先のフォルダー、配置が最新かを見るには各サイトの URL",
     "guide": "軽いアプリで、ふつうのスマホで足りる"
    }
   },
