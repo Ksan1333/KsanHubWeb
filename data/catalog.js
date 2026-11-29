@@ -18,6 +18,10 @@ window.KSANHUB_CATALOG = {
    "title": "Tauri（Rust）"
   },
   {
+   "id": "node",
+   "title": "Node.js"
+  },
+  {
    "id": "android",
    "title": "Android"
   },
@@ -514,6 +518,43 @@ window.KSANHUB_CATALOG = {
     "need": "WebView2 Runtime（Windows 11 は標準）",
     "optional": "ffmpeg（HEIC の表示と動画のサムネイル。なくても転送はできる）",
     "guide": "やり取りする間は動かしておく PC。受け取る写真・動画の分の空き"
+   }
+  },
+  {
+   "id": "taghunt",
+   "name": "TagHunt",
+   "tagline": "中古品・オタクグッズの新着を自宅の PC が巡回して、PC と iPhone に知らせる",
+   "kind": "nsis",
+   "group": "node",
+   "color": "#1C2B45",
+   "features": [
+    "12 サイト（メルカリ・Yahoo!オークション・ラクマ・ジモティー・駿河屋・まんだらけ・らしんばん・秋コミ・メロンブックス・とらのあな・BOOTH など）を、条件ごとに 1 時間以上の間隔で、1 ページずつ巡回",
+    "新着、★を付けた出品の値下げ、見張っている商品ページの入荷を、PC と iPhone にプッシュ通知（iPhone からは Tailscale で開く）",
+    "オタクグッズ向け：状態・グッズの種類・まとめ売りとランダムの区別・作品名やキャラ名の別名で絞る",
+    "AI（任意。Ollama など）：文章から条件を作る、新着に★1〜5 と短評"
+   ],
+   "stack": [
+    "Node.js",
+    "Express",
+    "Playwright（Edge）",
+    "SQLite",
+    "Web Push",
+    "PWA",
+    "Ollama（任意）",
+    ".NET 10",
+    "WinForms",
+    "NSIS"
+   ],
+   "details": [
+    "インストーラー（TagHunt-版-Setup.exe）で %LOCALAPPDATA%\\Programs\\TagHunt に入る。起動するとタスクトレイに常駐し、同梱の Node.js でサーバーを画面なしで動かす。右クリックで「終了」「サインインしたら自動で起動」など。タスクトレイとインストーラーは実機ではまだ試していない。",
+    "リポジトリ：Ksan1333/TagHunt（非公開）"
+   ],
+   "icon": "icons/taghunt.png",
+   "spec": {
+    "env": "Windows 11（64 ビット）。巡回する間は動かしておく PC",
+    "need": "Microsoft Edge（Windows に標準。巡回に使う）。Node.js と .NET はインストーラーに同梱",
+    "optional": "Tailscale（iPhone から開き、通知を受け取る）。OpenAI 互換の LLM（Ollama・LM Studio など。文章から条件を作る・新着の評価）",
+    "guide": "メモリ 8 GB 以上（巡回の間だけ、画面に出ない Edge が数百 MB 使う）。PC がスリープ中・電源オフの間は巡回しない"
    }
   },
   {

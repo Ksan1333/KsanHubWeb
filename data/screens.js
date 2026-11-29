@@ -310,6 +310,37 @@ window.KSANHUB_SCREENS = {
    "note": "同じ PC に iPhone のブラウザーからつないだところです（架空の写真）"
   }
  ],
+ "taghunt": [
+  {
+   "title": "新着",
+   "src": "screens/taghunt-1.webp",
+   "w": 1600,
+   "h": 1000,
+   "frame": "browser",
+   "real": true,
+   "url": "http://127.0.0.1:8787/#/feed",
+   "note": "本物の画面に、架空の作品・条件・出品を入れて撮りました（商品の写真は図形で代用）"
+  },
+  {
+   "title": "条件",
+   "src": "screens/taghunt-2.webp",
+   "w": 1600,
+   "h": 1000,
+   "frame": "browser",
+   "real": true,
+   "url": "http://127.0.0.1:8787/#/watches",
+   "note": "本物の画面に、架空の作品・条件を入れて撮りました"
+  },
+  {
+   "title": "iPhone",
+   "src": "screens/taghunt-3.webp",
+   "w": 780,
+   "h": 1688,
+   "frame": "phone",
+   "real": true,
+   "note": "同じ画面をスマホの幅で見たところです（iPhone からは Tailscale で開く）"
+  }
+ ],
  "mediashelf-pocket": [
   {
    "title": "ホーム",
