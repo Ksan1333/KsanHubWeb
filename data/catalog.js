@@ -227,7 +227,7 @@ window.KSANHUB_CATALOG = {
     "Jetpack Compose"
    ],
    "details": [
-    "APK は Ksan1333/ExitInterview の Release に置き、KsanHub の Android 版で入れる・更新する。2 人は「遊ぶ」で同じ合言葉を入れてつながる。部屋サーバーは ap-southeast-2 に配置し、KsanHub の「AWS に配置」で更新する（初めての配置だけ CloudShell）。",
+    "APK は Ksan1333/ExitInterview の Release に置き、KsanHub の Android 版で入れる・更新する。2 人は「遊ぶ」で同じ合言葉を入れてつながる。部屋サーバーは ap-northeast-1（東京）に配置し、KsanHub の「AWS に配置」で更新する（初めての配置だけ CloudShell）。",
     "リポジトリ：Ksan1333/ExitInterview（公開）"
    ],
    "icon": "icons/exitinterview.png",
@@ -288,7 +288,7 @@ window.KSANHUB_CATALOG = {
     "SAM"
    ],
    "details": [
-    "native-v2 ブランチ。ap-southeast-2 に配置し、KsanHub の「AWS に配置」で更新する。",
+    "native-v2 ブランチ。ap-northeast-1（東京）に配置し、KsanHub の「AWS に配置」で更新する。",
     "リポジトリ：Ksan1333/ReviewInsight（非公開）"
    ],
    "icon": "icons/reviewinsight.png",
@@ -319,7 +319,7 @@ window.KSANHUB_CATALOG = {
     "PWA"
    ],
    "details": [
-    "ap-southeast-2 に配置し、KsanHub の「AWS に配置」で更新する（データ・URL・合言葉は変わらない）。バックアップ（記録と食事の写真）は KsanHub（PC 版）が API から取る。",
+    "ap-northeast-1（東京）に配置し、KsanHub の「AWS に配置」で更新する（データ・URL・合言葉は変わらない）。バックアップ（記録と食事の写真）は KsanHub（PC 版）が API から取る。",
     "リポジトリ：Ksan1333/Kurashi（非公開）"
    ],
    "icon": "icons/kurashi.png",
@@ -481,7 +481,7 @@ window.KSANHUB_CATALOG = {
     "Ollama"
    ],
    "details": [
-    "ap-southeast-2 に配置し、KsanHub の「AWS に配置」で更新する。バックアップは KsanHub が API から取る。",
+    "ap-northeast-1（東京）に配置し、KsanHub の「AWS に配置」で更新する。バックアップは KsanHub が API から取る。",
     "リポジトリ：Ksan1333/Basho（非公開）"
    ],
    "icon": "icons/basho.png",
