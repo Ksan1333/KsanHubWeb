@@ -109,6 +109,58 @@ window.KSANHUB_SCREENS = {
    "note": "公開しているページをスマホの幅で見たところです"
   }
  ],
+ "ap-lab": [
+  {
+   "title": "目次",
+   "src": "screens/ap-lab-1.webp",
+   "w": 1600,
+   "h": 1000,
+   "frame": "browser",
+   "real": true,
+   "url": "https://ksan1333.github.io/ap-lab/",
+   "note": "公開しているページそのものです"
+  },
+  {
+   "title": "インターネット実験室",
+   "src": "screens/ap-lab-2.webp",
+   "w": 1600,
+   "h": 1000,
+   "frame": "browser",
+   "real": true,
+   "url": "https://ksan1333.github.io/ap-lab/#/lab/network",
+   "note": "「次へ」でパケットを 1 つずつ進めたところです（公開しているページそのもの）"
+  },
+  {
+   "title": "スマホ（演習）",
+   "src": "screens/ap-lab-3.webp",
+   "w": 780,
+   "h": 1688,
+   "frame": "phone",
+   "real": true,
+   "note": "公開しているページをスマホの幅で見たところです"
+  }
+ ],
+ "ksanhub-web": [
+  {
+   "title": "一覧（カードを開いたところ）",
+   "src": "screens/ksanhub-web-1.webp",
+   "w": 1600,
+   "h": 1000,
+   "frame": "browser",
+   "real": true,
+   "url": "https://ksan1333.github.io/KsanHubWeb/",
+   "note": "このページそのものです（応用情報 実験室のカードを開いたところ）"
+  },
+  {
+   "title": "スマホ（一覧）",
+   "src": "screens/ksanhub-web-2.webp",
+   "w": 780,
+   "h": 1688,
+   "frame": "phone",
+   "real": true,
+   "note": "このページをスマホの幅で見たところです"
+  }
+ ],
  "mediashelf": [
   {
    "title": "メディア別",

@@ -268,6 +268,65 @@ window.KSANHUB_CATALOG = {
    }
   },
   {
+   "id": "ap-lab",
+   "name": "応用情報 実験室",
+   "tagline": "応用情報技術者試験の出題範囲（23 分野）を、教科書で読み、動かして確かめる学習サイト",
+   "kind": "pages",
+   "group": "pages",
+   "color": "#1F57A4",
+   "features": [
+    "教科書で読み、実験室（33 種類）で仕組みをボタンやスライダーで 1 ステップずつ動かして確かめる（インターネット実験室は DHCP から HTTP まで、パケットと機器の表がその場で変わる）",
+    "演習（オリジナル 178 問）と過去問（IPA 公表の午前問題、R4 秋〜R7 秋の 7 回・560 問。全問に解説）。過去問は 1 問ずつか本番形式（80 問・150 分）で解いて自動採点",
+    "見直し・ブックマーク・頻出度と、日ごとの記録（正答率・分野別・まちがえた問題・履歴カレンダー）。要点は赤シートで隠せる"
+   ],
+   "stack": [
+    "HTML",
+    "JavaScript",
+    "GitHub Pages"
+   ],
+   "details": [
+    "公開リポジトリ。https://ksan1333.github.io/ap-lab/ で公開し、KsanHub の「サイトを開く」で開く。ビルドなしの静的なページ。",
+    "過去問は IPA が公表している問題冊子・解答例を使い、各問に出典を出す（IPA は許諾・使用料を不要としている）。解説・オリジナル問題・分野の分類はこのサイトが作ったもの。",
+    "リポジトリ：Ksan1333/ap-lab（公開）"
+   ],
+   "icon": "icons/ap-lab.png",
+   "url": "https://ksan1333.github.io/ap-lab/",
+   "spec": {
+    "env": "PC・スマホのブラウザー",
+    "need": "なし（公開ページ）",
+    "guide": "記録はそのブラウザーにだけ残る（端末を変えるときは JSON で書き出して読み込む）"
+   }
+  },
+  {
+   "id": "ksanhub-web",
+   "name": "KsanHub（Web 版）",
+   "tagline": "アプリ一覧と画面の例を、ブラウザーで見るだけのページ",
+   "kind": "pages",
+   "group": "pages",
+   "color": "#253049",
+   "features": [
+    "一覧の並び・行・開いたカードは PC 版の「アプリ」タブと同じ作り。インストール・更新のボタンはなく、見るだけ",
+    "カードを開くと、そのアプリの画面の例（本物の画面か、作りをもとに再現した画面。データは架空）が出て、押すと大きく見られる",
+    "#アプリの id を付けた URL で、そのアプリを開いた状態で見せられる"
+   ],
+   "stack": [
+    "HTML",
+    "JavaScript",
+    "GitHub Pages"
+   ],
+   "details": [
+    "公開リポジトリ。https://ksan1333.github.io/KsanHubWeb/ で公開し、KsanHub の「サイトを開く」で開く。",
+    "一覧（data/catalog.js・icons）は、この catalog.json と icons/ から node tools/sync-catalog.mjs で写す（直接は直さない）。新しいアプリには画面の例（data/screens.js）も足す。",
+    "リポジトリ：Ksan1333/KsanHubWeb（公開）"
+   ],
+   "icon": "icons/hub.png",
+   "url": "https://ksan1333.github.io/KsanHubWeb/",
+   "spec": {
+    "env": "PC・スマホのブラウザー",
+    "need": "なし（公開ページ）"
+   }
+  },
+  {
    "id": "reviewinsight",
    "name": "ReviewInsight",
    "tagline": "作業実績とレビュー指摘の記録・分析（Web版 v2）",
