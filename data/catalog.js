@@ -22,196 +22,130 @@ window.KSANHUB_CATALOG = {
    "title": "Node.js"
   },
   {
-   "id": "android",
-   "title": "Android"
-  },
-  {
    "id": "tool",
    "title": "ツール"
+  },
+  {
+   "id": "android",
+   "title": "Android"
   }
  ],
  "apps": [
   {
-   "id": "mediashelf",
-   "name": "MediaShelf",
-   "tagline": "作品単位のローカルメディア棚。サイトからの収集も（MediaPick を統合）",
-   "kind": "velopack",
-   "group": "net",
-   "color": "#6A48F5",
+   "id": "reviewinsight",
+   "name": "ReviewInsight",
+   "tagline": "作業実績とレビュー指摘の記録・分析（Web版 v2）",
+   "kind": "web",
+   "group": "web",
+   "color": "#2F75E8",
    "features": [
-    "音声作品・動画・マンガ・ゲーム・画像を「作品＋関連ファイル」で管理",
-    "フォルダ走査で作品を自動判定、内蔵の再生・閲覧",
-    "集める：登録したサイトで選んでまとめて保存。保存した作品は再走査なしでライブラリと新着の整理へ。YouTube の再生リストから未保存の動画だけを yt-dlp で保存",
-    "作者別：サイトのアカウントと手元の作品を同じ作者としてまとめ、全部保存・サイトの新着まで 1 画面で",
-    "整理計画とジャーナル。元のファイルは変更しない",
-    "スマホから見る（開発中。MediaRelay を統合）：常駐のサーバーで、iPhone のブラウザー（MediaShelf Go）と MediaShelf Pocket から棚の漫画を読む。巻をシリーズにまとめ、保存して外でも読める"
+    "年度・案件・工程ごとの作業時間とステップ数、人日・人月換算",
+    "レビュー指摘を記録し、次回の確認観点・チェックシートに活かす",
+    "PC・スマホのブラウザで同じデータ。オフラインでも記録できる"
    ],
    "stack": [
-    ".NET 10",
-    "WPF",
-    "SQLite",
-    "libmpv",
-    "WebView2",
-    "yt-dlp",
-    "Velopack"
+    "CloudFront",
+    "S3",
+    "Cognito",
+    "Lambda",
+    "DynamoDB",
+    "SAM"
    ],
    "details": [
-    "インストーラーは Velopack（%LOCALAPPDATA%\\MediaShelf に入る）。MediaPick は 2026-11-12 に「集める」「作者別」として取り込んだ。",
-    "リポジトリ：Ksan1333/MediaShelf（非公開）"
+    "native-v2 ブランチ。ap-northeast-1（東京）に配置し、KsanHub の「AWS に配置」で更新する。",
+    "リポジトリ：Ksan1333/ReviewInsight（非公開）"
    ],
-   "icon": "icons/mediashelf.png",
+   "icon": "icons/reviewinsight.png",
    "spec": {
-    "env": "Windows 11（64 ビット）",
-    "need": ".NET 10 デスクトップランタイム（インストーラーが入れる）。WebView2 Runtime（Windows 11 は標準）",
-    "optional": "yt-dlp・ffmpeg（集める・YouTube の保存。設定のボタンで入れる）",
-    "guide": "メモリ 8 GB 以上。作品を置くドライブに、作品の分の空き。動画の再生は GPU の動画支援があると軽い"
+    "env": "PC・スマホの新しめのブラウザー（Chrome・Edge・Safari）",
+    "need": "招待されたアカウント（ログインして使う）",
+    "guide": "インストールは要らない"
    }
   },
   {
-   "id": "instavault",
-   "name": "InstaVault",
-   "tagline": "許可を得た Instagram アカウントの投稿をローカルに保存・閲覧",
-   "kind": "nsis",
-   "group": "net",
-   "color": "#111419",
+   "id": "kurashi",
+   "name": "Kurashi",
+   "tagline": "食事と運動の習慣を毎日記録（旧 習慣ログ）",
+   "kind": "web",
+   "group": "web",
+   "color": "#2F7D5B",
    "features": [
-    "ウィンドウ内で Instagram にログインし、投稿・コメント（返信つき）・画像・動画・プロフィールを保存",
-    "本文検索、ユーザー・種別・期間で絞り込み、並べ替え、ブックマーク。投稿は同じ窓のモーダルで開く",
-    "Windows ログイン時に保存済みユーザーの新着だけを、画面に出ない内蔵ブラウザーで自動確認・保存"
+    "時間帯ごとの習慣チェック（連続日数・数値の記録）、運動日の自動配置、チートデイ、体重グラフ、食事写真",
+    "5週間カレンダー・達成率・AI の週まとめ、Claude との相談と編集できるガイド",
+    "Web Push の通知、週1回のバックアップ、オフラインでも記録。スマホ・PC で同じ記録。記録と食事の写真は KsanHub（PC 版）で必要なときに PC にもバックアップ（自動では取らない）"
    ],
    "stack": [
-    ".NET 10",
-    "WPF",
-    "WebView2",
-    "SQLite"
+    "Lambda (Node.js 22)",
+    "関数URL",
+    "DynamoDB",
+    "S3",
+    "EventBridge",
+    "PWA"
    ],
    "details": [
-    "インストーラー（InstaVault-版-Setup.exe）で %LOCALAPPDATA%\\Programs\\InstaVault に入る。",
-    "リポジトリ：Ksan1333/InstaVault（非公開）"
+    "ap-northeast-1（東京）に配置し、KsanHub の「AWS に配置」で更新する（データ・URL・合言葉は変わらない）。バックアップ（記録と食事の写真）は KsanHub（PC 版）が API から取る。",
+    "リポジトリ：Ksan1333/Kurashi（非公開）"
    ],
-   "icon": "icons/instavault.png",
+   "icon": "icons/kurashi.png",
    "spec": {
-    "env": "Windows 11（64 ビット）",
-    "need": "WebView2 Runtime（Windows 11 は標準）。Instagram のアカウント（保存してよいアカウントだけを扱う）。.NET は exe に同梱",
-    "optional": "Windows の N／KN エディションでは、動画の再生にメディア機能パック",
-    "guide": "メモリ 8 GB 以上。保存した画像・動画の分の空き（%USERPROFILE%\\.ksanhub\\InstaVault）"
+    "env": "スマホ・PC のブラウザー（ホーム画面に追加して使う）",
+    "need": "合言葉",
+    "optional": "通知を受けるならブラウザーの通知の許可（iPhone はホーム画面に追加したときだけ）",
+    "guide": "インストールは要らない"
    }
   },
   {
-   "id": "mediashelf-pocket",
-   "name": "MediaShelf Pocket",
-   "tagline": "MediaShelf の Android 版（旧 PixVault）",
-   "kind": "android",
-   "group": "android",
-   "color": "#9A5CF2",
+   "id": "basho-web",
+   "name": "Basho（Web版）",
+   "tagline": "旅行の計画・写真・支出をブラウザで記録し、仲間と共有",
+   "kind": "web",
+   "group": "web",
+   "color": "#F2C230",
    "features": [
-    "画像・GIF・動画を2〜28列で一覧、検索・フィルタ・範囲選択",
-    "AIでタグ・年齢区分・特徴ベクトルを分析、類似メディア表示",
-    "フォルダ・ゴミ箱・一括編集、Xからのメディア保存、ZIP/PDFの本",
-    "PC の MediaShelf の棚を読む・保存して外で読む、写真・動画を撮影日時を変えずに PC とやり取り（開発中。MediaRelay の Android 版を統合）"
+    "旅行に招待で参加して、計画・タイムライン・支出と割り勘・旅メモ・実際の地図と制覇マップを記録・閲覧。年ごとの統計と書き出し",
+    "写真は端末で縮小版を作って追加（原本は送らない）。電波なしでも閲覧・記録でき、ホーム画面に追加するとアプリのように開く",
+    "管理者が「旅行を作れる」にした仲間は自分で旅行を作れ（その人がオーナー）、旅行のオーナーはメンバーを共同オーナーにできる。仲間が作った旅行は、管理者でも招待されるまで開けない",
+    "管理者の鍵（配置のときに作ったオーナーの鍵）か、管理者の端末の QR コードで端末を登録すると、管理者として使える（旅行と仲間の管理）。AWS のデータは KsanHub（PC 版・スマホ版）で必要なときにバックアップ（自動では取らない）"
    ],
    "stack": [
-    "Kotlin",
-    "Jetpack Compose",
-    "Room",
-    "Media3",
-    "ONNX Runtime"
+    "Svelte 5",
+    "SvelteKit（静的出力）",
+    "Service Worker",
+    "AWS CDK",
+    "Lambda",
+    "DynamoDB",
+    "S3",
+    "CloudFront"
    ],
    "details": [
-    "APK は公開の Ksan1333/MediaShelfPocket-releases。アプリ内の更新を確かめるのはボタンを押したときだけ。",
-    "リポジトリ：Ksan1333/MediaShelfPocket（非公開）"
+    "ap-northeast-1（東京）に配置し、KsanHub の「AWS に配置」で更新する。バックアップは KsanHub が API から取る。",
+    "ブログ（はてなブログへの投稿）とローカル AI（Ollama のブログ作成・レシートの読み取り）は 2026-11-28 になくした。画面では、配置した人を「管理者」と呼ぶ（鍵の名前は今もオーナーの鍵）。",
+    "リポジトリ：Ksan1333/Basho（非公開）"
    ],
-   "icon": "icons/mediashelf-pocket.png",
+   "icon": "icons/basho.png",
    "spec": {
-    "env": "Android 7.0 以上、64 ビットの ARM（arm64-v8a）の端末",
-    "need": "写真・動画へのアクセスの許可",
-    "guide": "メモリ 4 GB 以上（AI 分析を裏で回すとき）"
+    "env": "スマホ・PC のブラウザー（Mac・iPhone・Android もこれで使う）",
+    "need": "旅行への招待（管理者は鍵で端末を登録する）"
    }
   },
   {
-   "id": "cablecheck",
-   "name": "CableCheck",
-   "tagline": "ケーブル・充電器の性能チェックと断捨離の記録",
-   "kind": "android",
-   "group": "android",
-   "color": "#1E3A5F",
-   "features": [
-    "充電テスト：電流の中央値・ばらつき・合意電圧を測り、基準ケーブル比で残す／処分を自動判定",
-    "データ転送テスト：OTG の USB ストレージや PC（adb）への転送速度で USB 3.x かを判定",
-    "ケーブル・充電器・モバブに番号を付けて一覧、判定別のサマリーと CSV 出力"
-   ],
-   "stack": [
-    "Kotlin",
-    "Jetpack Compose",
-    "Room"
-   ],
-   "details": [
-    "APK は公開の Ksan1333/CableCheck-releases（ソースは非公開）。",
-    "リポジトリ：Ksan1333/CableCheck（非公開）"
-   ],
-   "icon": "icons/cablecheck.png",
-   "spec": {
-    "env": "Android 10 以上（USB-C の端末）",
-    "optional": "基準にするケーブル・充電器。データ転送テストには OTG の USB ストレージか、adb でつないだ PC",
-    "guide": "充電の電流をどこまで細かく読めるかは端末による"
-   }
-  },
-  {
-   "id": "ksanhub-android",
-   "name": "KsanHub（Android 版）",
-   "tagline": "スマホから自作アプリの APK を入れる・更新する、Web アプリの配置が最新かを見る、Basho をバックアップする",
-   "kind": "android",
-   "group": "android",
-   "color": "#253049",
-   "features": [
-    "アプリ一覧・バックアップ・設定の 3 画面。一覧は PC 版と同じ catalog.json を GitHub から読む（終了したプロジェクトは一覧のいちばん下）",
-    "Android アプリの APK を GitHub の Release から取り、SHA-256 を照合してインストール・更新（KsanHub 自身も）",
-    "Web アプリの配置が最新かを確かめる（配置先の build.json と GitHub を比べる。配置そのものは PC の KsanHub で行う）",
-    "Basho（Web版）の AWS のデータをスマホのフォルダーに写す・AWS に戻す"
-   ],
-   "stack": [
-    "Kotlin",
-    "Jetpack Compose",
-    "OkHttp"
-   ],
-   "details": [
-    "APK は公開の Ksan1333/KsanHubAndroid-releases。自身の更新を確かめるのはボタンを押したときだけ。トークンと鍵は端末の Keystore で暗号化して保存する。",
-    "リポジトリ：Ksan1333/KsanHubAndroid（非公開）"
-   ],
-   "icon": "icons/ksanhub-android.png",
-   "spec": {
-    "env": "Android 8.0 以上",
-    "need": "GitHub のトークン（classic・repo）。KsanHub に「この提供元のアプリを許可」",
-    "optional": "Basho（Web版）のバックアップにはオーナーの鍵と端末の保存先のフォルダー、配置が最新かを見るには各サイトの URL",
-    "guide": "軽いアプリで、ふつうのスマホで足りる"
-   }
-  },
-  {
-   "id": "exitinterview",
-   "name": "Exit Interview",
-   "tagline": "通話しながら遊ぶ、2人専用の脱出ゲーム",
-   "kind": "android",
-   "group": "android",
+   "id": "exitinterview-server",
+   "name": "Exit Interview（部屋サーバー）",
+   "tagline": "2人用脱出ゲーム Exit Interview の部屋サーバー",
+   "kind": "web",
+   "group": "web",
    "color": "#2E4A49",
    "features": [
-    "2人専用。別々のスマホから同じ部屋に入り、通話しながら手分けして探して解く（横画面、3ステージ、目安は 90〜120 分）",
-    "見えるものと持ち物は2人で共通。相手が見ている場所へ1タップで移動できる",
-    "段階ヒントと救済スキップつき。途中でやめても、同じ合言葉で続きから再開できる"
+    "2人用脱出ゲーム Exit Interview（Android）の部屋サーバー。2人が同じ合言葉を入れると同じ部屋に入れ、2台の進み具合をそろえる",
+    "部屋の状態を預かるだけで、謎の中身は持たない。30日操作のない部屋は自動で消える",
+    "ゲーム（0.1.3 から）はアプリに入っているアドレスでつなぐので、URL を貼り付けなくてよい"
    ],
    "stack": [
-    "Kotlin",
-    "Jetpack Compose"
+    "Lambda (Python 3.12)",
+    "関数URL",
+    "DynamoDB"
    ],
-   "details": [
-    "APK は Ksan1333/ExitInterview の Release に置き、KsanHub の Android 版で入れる・更新する。2 人は「遊ぶ」で同じ合言葉を入れてつながる。部屋サーバーは ap-northeast-1（東京）に配置し、KsanHub の「AWS に配置」で更新する（初めての配置だけ CloudShell）。",
-    "リポジトリ：Ksan1333/ExitInterview（公開）"
-   ],
-   "icon": "icons/exitinterview.png",
-   "spec": {
-    "env": "Android 8.0 以上（横画面）",
-    "need": "一緒に遊ぶ相手（Android のスマホがもう 1 台）と通話（LINE など）。AWS に配置した部屋サーバー（アドレスは APK に入っているので設定は要らない）",
-    "guide": "1 回の通しで 90〜120 分。通信は 1 秒ごとの小さなやり取りだけ"
-   }
+   "icon": "icons/exitinterview.png"
   },
   {
    "id": "kardashev-map",
@@ -305,66 +239,69 @@ window.KSANHUB_CATALOG = {
    }
   },
   {
-   "id": "reviewinsight",
-   "name": "ReviewInsight",
-   "tagline": "作業実績とレビュー指摘の記録・分析（Web版 v2）",
-   "kind": "web",
-   "group": "web",
-   "color": "#2F75E8",
+   "id": "mediashelf",
+   "name": "MediaShelf",
+   "tagline": "作品単位のローカルメディア棚。サイトからの収集も（MediaPick を統合）",
+   "kind": "velopack",
+   "group": "net",
+   "color": "#6A48F5",
    "features": [
-    "年度・案件・工程ごとの作業時間とステップ数、人日・人月換算",
-    "レビュー指摘を記録し、次回の確認観点・チェックシートに活かす",
-    "PC・スマホのブラウザで同じデータ。オフラインでも記録できる"
+    "音声作品・動画・マンガ・ゲーム・画像を「作品＋関連ファイル」で管理",
+    "フォルダ走査で作品を自動判定、内蔵の再生・閲覧",
+    "集める：登録したサイトで選んでまとめて保存。保存した作品は再走査なしでライブラリと新着の整理へ。YouTube の再生リストから未保存の動画だけを yt-dlp で保存",
+    "作者別：サイトのアカウントと手元の作品を同じ作者としてまとめ、全部保存・サイトの新着まで 1 画面で",
+    "整理計画とジャーナル。元のファイルは変更しない",
+    "スマホから見る（開発中。MediaRelay を統合）：常駐のサーバーで、iPhone のブラウザー（MediaShelf Go）と MediaShelf Pocket から棚の漫画を読む。巻をシリーズにまとめ、保存して外でも読める"
    ],
    "stack": [
-    "CloudFront",
-    "S3",
-    "Cognito",
-    "Lambda",
-    "DynamoDB",
-    "SAM"
+    ".NET 10",
+    "WPF",
+    "SQLite",
+    "libmpv",
+    "WebView2",
+    "yt-dlp",
+    "Velopack"
    ],
    "details": [
-    "native-v2 ブランチ。ap-northeast-1（東京）に配置し、KsanHub の「AWS に配置」で更新する。",
-    "リポジトリ：Ksan1333/ReviewInsight（非公開）"
+    "インストーラーは Velopack（%LOCALAPPDATA%\\MediaShelf に入る）。MediaPick は 2026-11-12 に「集める」「作者別」として取り込んだ。",
+    "リポジトリ：Ksan1333/MediaShelf（非公開）"
    ],
-   "icon": "icons/reviewinsight.png",
+   "icon": "icons/mediashelf.png",
    "spec": {
-    "env": "PC・スマホの新しめのブラウザー（Chrome・Edge・Safari）",
-    "need": "招待されたアカウント（ログインして使う）",
-    "guide": "インストールは要らない"
+    "env": "Windows 11（64 ビット）",
+    "need": ".NET 10 デスクトップランタイム（インストーラーが入れる）。WebView2 Runtime（Windows 11 は標準）",
+    "optional": "yt-dlp・ffmpeg（集める・YouTube の保存。設定のボタンで入れる）",
+    "guide": "メモリ 8 GB 以上。作品を置くドライブに、作品の分の空き。動画の再生は GPU の動画支援があると軽い"
    }
   },
   {
-   "id": "kurashi",
-   "name": "Kurashi",
-   "tagline": "食事と運動の習慣を毎日記録（旧 習慣ログ）",
-   "kind": "web",
-   "group": "web",
-   "color": "#2F7D5B",
+   "id": "instavault",
+   "name": "InstaVault",
+   "tagline": "許可を得た Instagram アカウントの投稿をローカルに保存・閲覧",
+   "kind": "nsis",
+   "group": "net",
+   "color": "#111419",
    "features": [
-    "時間帯ごとの習慣チェック（連続日数・数値の記録）、運動日の自動配置、チートデイ、体重グラフ、食事写真",
-    "5週間カレンダー・達成率・AI の週まとめ、Claude との相談と編集できるガイド",
-    "Web Push の通知、週1回のバックアップ、オフラインでも記録。スマホ・PC で同じ記録。記録と食事の写真は KsanHub（PC 版）で必要なときに PC にもバックアップ（自動では取らない）"
+    "ウィンドウ内で Instagram にログインし、投稿・コメント（返信つき）・画像・動画・プロフィールを保存",
+    "本文検索、ユーザー・種別・期間で絞り込み、並べ替え、ブックマーク。投稿は同じ窓のモーダルで開く",
+    "Windows ログイン時に保存済みユーザーの新着だけを、画面に出ない内蔵ブラウザーで自動確認・保存"
    ],
    "stack": [
-    "Lambda (Node.js 22)",
-    "関数URL",
-    "DynamoDB",
-    "S3",
-    "EventBridge",
-    "PWA"
+    ".NET 10",
+    "WPF",
+    "WebView2",
+    "SQLite"
    ],
    "details": [
-    "ap-northeast-1（東京）に配置し、KsanHub の「AWS に配置」で更新する（データ・URL・合言葉は変わらない）。バックアップ（記録と食事の写真）は KsanHub（PC 版）が API から取る。",
-    "リポジトリ：Ksan1333/Kurashi（非公開）"
+    "インストーラー（InstaVault-版-Setup.exe）で %LOCALAPPDATA%\\Programs\\InstaVault に入る。",
+    "リポジトリ：Ksan1333/InstaVault（非公開）"
    ],
-   "icon": "icons/kurashi.png",
+   "icon": "icons/instavault.png",
    "spec": {
-    "env": "スマホ・PC のブラウザー（ホーム画面に追加して使う）",
-    "need": "合言葉",
-    "optional": "通知を受けるならブラウザーの通知の許可（iPhone はホーム画面に追加したときだけ）",
-    "guide": "インストールは要らない"
+    "env": "Windows 11（64 ビット）",
+    "need": "WebView2 Runtime（Windows 11 は標準）。Instagram のアカウント（保存してよいアカウントだけを扱う）。.NET は exe に同梱",
+    "optional": "Windows の N／KN エディションでは、動画の再生にメディア機能パック",
+    "guide": "メモリ 8 GB 以上。保存した画像・動画の分の空き（%USERPROFILE%\\.ksanhub\\InstaVault）"
    }
   },
   {
@@ -500,59 +437,6 @@ window.KSANHUB_CATALOG = {
    }
   },
   {
-   "id": "basho-web",
-   "name": "Basho（Web版）",
-   "tagline": "旅行の計画・写真・支出をブラウザで記録し、仲間と共有",
-   "kind": "web",
-   "group": "web",
-   "color": "#F2C230",
-   "features": [
-    "旅行に招待で参加して、計画・タイムライン・支出と割り勘・旅メモ・実際の地図と制覇マップを記録・閲覧。年ごとの統計と書き出し",
-    "写真は端末で縮小版を作って追加（原本は送らない）。電波なしでも閲覧・記録でき、ホーム画面に追加するとアプリのように開く",
-    "管理者が「旅行を作れる」にした仲間は自分で旅行を作れ（その人がオーナー）、旅行のオーナーはメンバーを共同オーナーにできる。仲間が作った旅行は、管理者でも招待されるまで開けない",
-    "管理者の鍵（配置のときに作ったオーナーの鍵）か、管理者の端末の QR コードで端末を登録すると、管理者として使える（旅行と仲間の管理）。AWS のデータは KsanHub（PC 版・スマホ版）で必要なときにバックアップ（自動では取らない）"
-   ],
-   "stack": [
-    "Svelte 5",
-    "SvelteKit（静的出力）",
-    "Service Worker",
-    "AWS CDK",
-    "Lambda",
-    "DynamoDB",
-    "S3",
-    "CloudFront"
-   ],
-   "details": [
-    "ap-northeast-1（東京）に配置し、KsanHub の「AWS に配置」で更新する。バックアップは KsanHub が API から取る。",
-    "ブログ（はてなブログへの投稿）とローカル AI（Ollama のブログ作成・レシートの読み取り）は 2026-11-28 になくした。画面では、配置した人を「管理者」と呼ぶ（鍵の名前は今もオーナーの鍵）。",
-    "リポジトリ：Ksan1333/Basho（非公開）"
-   ],
-   "icon": "icons/basho.png",
-   "spec": {
-    "env": "スマホ・PC のブラウザー（Mac・iPhone・Android もこれで使う）",
-    "need": "旅行への招待（管理者は鍵で端末を登録する）"
-   }
-  },
-  {
-   "id": "exitinterview-server",
-   "name": "Exit Interview（部屋サーバー）",
-   "tagline": "2人用脱出ゲーム Exit Interview の部屋サーバー",
-   "kind": "web",
-   "group": "web",
-   "color": "#2E4A49",
-   "features": [
-    "2人用脱出ゲーム Exit Interview（Android）の部屋サーバー。2人が同じ合言葉を入れると同じ部屋に入れ、2台の進み具合をそろえる",
-    "部屋の状態を預かるだけで、謎の中身は持たない。30日操作のない部屋は自動で消える",
-    "ゲーム（0.1.3 から）はアプリに入っているアドレスでつなぐので、URL を貼り付けなくてよい"
-   ],
-   "stack": [
-    "Lambda (Python 3.12)",
-    "関数URL",
-    "DynamoDB"
-   ],
-   "icon": "icons/exitinterview.png"
-  },
-  {
    "id": "ksanhub",
    "name": "KsanHub（PC 版）",
    "tagline": "自作アプリの親ソフト（導入・更新・削除・AWS 配置）",
@@ -581,6 +465,122 @@ window.KSANHUB_CATALOG = {
     "need": "GitHub のアカウントと、使うアプリの非公開リポジトリを読める権限（GitHub CLI は「準備する」で KsanHub が入れる）。WebView2 Runtime（Windows 11 は標準）",
     "optional": "AWS に配置するとき：AWS CLI・Git for Windows・Node.js 22 以上と、「AWS の鍵を設定」で作る配置専用の鍵",
     "guide": "軽いアプリで、ふつうの PC で足りる。.NET は exe に同梱（別に入れなくてよい）"
+   }
+  },
+  {
+   "id": "mediashelf-pocket",
+   "name": "MediaShelf Pocket",
+   "tagline": "MediaShelf の Android 版（旧 PixVault）",
+   "kind": "android",
+   "group": "android",
+   "color": "#9A5CF2",
+   "features": [
+    "画像・GIF・動画を2〜28列で一覧、検索・フィルタ・範囲選択",
+    "AIでタグ・年齢区分・特徴ベクトルを分析、類似メディア表示",
+    "フォルダ・ゴミ箱・一括編集、Xからのメディア保存、ZIP/PDFの本",
+    "PC の MediaShelf の棚を読む・保存して外で読む、写真・動画を撮影日時を変えずに PC とやり取り（開発中。MediaRelay の Android 版を統合）"
+   ],
+   "stack": [
+    "Kotlin",
+    "Jetpack Compose",
+    "Room",
+    "Media3",
+    "ONNX Runtime"
+   ],
+   "details": [
+    "APK は公開の Ksan1333/MediaShelfPocket-releases。アプリ内の更新を確かめるのはボタンを押したときだけ。",
+    "リポジトリ：Ksan1333/MediaShelfPocket（非公開）"
+   ],
+   "icon": "icons/mediashelf-pocket.png",
+   "spec": {
+    "env": "Android 7.0 以上、64 ビットの ARM（arm64-v8a）の端末",
+    "need": "写真・動画へのアクセスの許可",
+    "guide": "メモリ 4 GB 以上（AI 分析を裏で回すとき）"
+   }
+  },
+  {
+   "id": "cablecheck",
+   "name": "CableCheck",
+   "tagline": "ケーブル・充電器の性能チェックと断捨離の記録",
+   "kind": "android",
+   "group": "android",
+   "color": "#1E3A5F",
+   "features": [
+    "充電テスト：電流の中央値・ばらつき・合意電圧を測り、基準ケーブル比で残す／処分を自動判定",
+    "データ転送テスト：OTG の USB ストレージや PC（adb）への転送速度で USB 3.x かを判定",
+    "ケーブル・充電器・モバブに番号を付けて一覧、判定別のサマリーと CSV 出力"
+   ],
+   "stack": [
+    "Kotlin",
+    "Jetpack Compose",
+    "Room"
+   ],
+   "details": [
+    "APK は公開の Ksan1333/CableCheck-releases（ソースは非公開）。",
+    "リポジトリ：Ksan1333/CableCheck（非公開）"
+   ],
+   "icon": "icons/cablecheck.png",
+   "spec": {
+    "env": "Android 10 以上（USB-C の端末）",
+    "optional": "基準にするケーブル・充電器。データ転送テストには OTG の USB ストレージか、adb でつないだ PC",
+    "guide": "充電の電流をどこまで細かく読めるかは端末による"
+   }
+  },
+  {
+   "id": "ksanhub-android",
+   "name": "KsanHub（Android 版）",
+   "tagline": "スマホから自作アプリの APK を入れる・更新する、Web アプリの配置が最新かを見る、Basho をバックアップする",
+   "kind": "android",
+   "group": "android",
+   "color": "#253049",
+   "features": [
+    "アプリ一覧・バックアップ・設定の 3 画面。一覧は PC 版と同じ catalog.json を GitHub から読む（終了したプロジェクトは一覧のいちばん下）",
+    "Android アプリの APK を GitHub の Release から取り、SHA-256 を照合してインストール・更新（KsanHub 自身も）",
+    "Web アプリの配置が最新かを確かめる（配置先の build.json と GitHub を比べる。配置そのものは PC の KsanHub で行う）",
+    "Basho（Web版）の AWS のデータをスマホのフォルダーに写す・AWS に戻す"
+   ],
+   "stack": [
+    "Kotlin",
+    "Jetpack Compose",
+    "OkHttp"
+   ],
+   "details": [
+    "APK は公開の Ksan1333/KsanHubAndroid-releases。自身の更新を確かめるのはボタンを押したときだけ。トークンと鍵は端末の Keystore で暗号化して保存する。",
+    "リポジトリ：Ksan1333/KsanHubAndroid（非公開）"
+   ],
+   "icon": "icons/ksanhub-android.png",
+   "spec": {
+    "env": "Android 8.0 以上",
+    "need": "GitHub のトークン（classic・repo）。KsanHub に「この提供元のアプリを許可」",
+    "optional": "Basho（Web版）のバックアップにはオーナーの鍵と端末の保存先のフォルダー、配置が最新かを見るには各サイトの URL",
+    "guide": "軽いアプリで、ふつうのスマホで足りる"
+   }
+  },
+  {
+   "id": "exitinterview",
+   "name": "Exit Interview",
+   "tagline": "通話しながら遊ぶ、2人専用の脱出ゲーム",
+   "kind": "android",
+   "group": "android",
+   "color": "#2E4A49",
+   "features": [
+    "2人専用。別々のスマホから同じ部屋に入り、通話しながら手分けして探して解く（横画面、3ステージ、目安は 90〜120 分）",
+    "見えるものと持ち物は2人で共通。相手が見ている場所へ1タップで移動できる",
+    "段階ヒントと救済スキップつき。途中でやめても、同じ合言葉で続きから再開できる"
+   ],
+   "stack": [
+    "Kotlin",
+    "Jetpack Compose"
+   ],
+   "details": [
+    "APK は Ksan1333/ExitInterview の Release に置き、KsanHub の Android 版で入れる・更新する。2 人は「遊ぶ」で同じ合言葉を入れてつながる。部屋サーバーは ap-northeast-1（東京）に配置し、KsanHub の「AWS に配置」で更新する（初めての配置だけ CloudShell）。",
+    "リポジトリ：Ksan1333/ExitInterview（公開）"
+   ],
+   "icon": "icons/exitinterview.png",
+   "spec": {
+    "env": "Android 8.0 以上（横画面）",
+    "need": "一緒に遊ぶ相手（Android のスマホがもう 1 台）と通話（LINE など）。AWS に配置した部屋サーバー（アドレスは APK に入っているので設定は要らない）",
+    "guide": "1 回の通しで 90〜120 分。通信は 1 秒ごとの小さなやり取りだけ"
    }
   }
  ],
