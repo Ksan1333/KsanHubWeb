@@ -372,5 +372,25 @@ window.KSANHUB_SCREENS = {
    "frame": "window",
    "windowTitle": "KsanHub"
   }
+ ],
+ "altair": [
+  {
+   "title": "今日の空",
+   "src": "screens/altair-1.webp",
+   "w": 1280,
+   "h": 800,
+   "frame": "bare",
+   "note": "開発中のため、設計の試作品を架空のデータで描いた画面です"
+  }
+ ],
+ "vega": [
+  {
+   "title": "作業",
+   "src": "screens/vega-1.webp",
+   "w": 390,
+   "h": 844,
+   "frame": "phone",
+   "note": "開発中のため、設計の試作品を架空のデータで描いた画面です"
+  }
  ]
 };

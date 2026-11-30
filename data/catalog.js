@@ -400,6 +400,71 @@ window.KSANHUB_CATALOG = {
    }
   },
   {
+   "id": "altair",
+   "name": "Altair",
+   "tagline": "自宅の PC に常駐する、自分専用の AI アシスタント（開発中）",
+   "kind": "nsis",
+   "group": "tauri",
+   "color": "#0F1014",
+   "features": [
+    "声で会話する（PC はホットキーか起動語「アルタイル」、スマホは Vega の「押して話す」）",
+    "開発を手伝う：コードの編集は OpenCode に任せ、タスク・差分・承認を PC と Vega で見る",
+    "先回りして知らせる・覚えている・長い作業を任されて自分で進める",
+    "AI の支出を円で見せ、上限で止める（普段のモデルは DeepSeek）",
+    "通信は自宅の PC と Tailscale の中だけ（インターネットには公開しない）"
+   ],
+   "stack": [
+    "Tauri 2",
+    "Rust",
+    "React",
+    "Vite",
+    "TypeScript",
+    "SQLite",
+    "OpenCode",
+    "DeepSeek",
+    "Tailscale"
+   ],
+   "details": [
+    "今は M1（土台）を作っている（0.1.0）。Release はまだない。",
+    "データは %USERPROFILE%\\.ksanhub\\Altair。",
+    "リポジトリ：Ksan1333/Altair（非公開）"
+   ],
+   "icon": "icons/altair.png",
+   "spec": {
+    "env": "Windows 11（64 ビット）",
+    "need": "WebView2 Runtime（Windows 11 は標準）",
+    "optional": "Tailscale（スマホの Vega から使うとき）・OpenCode（コードの編集）・VOICEVOX エンジン（読み上げ）",
+    "guide": "常駐するので、PC を付けたままにしておく。API の鍵は Windows の資格情報マネージャーに置く"
+   }
+  },
+  {
+   "id": "vega",
+   "name": "Vega",
+   "tagline": "Altair のスマホの画面（Chrome の PWA。Altair が配るので、入れるものはない）",
+   "kind": "concept",
+   "statusLabel": "Altair の画面",
+   "group": "tauri",
+   "color": "#0F1014",
+   "features": [
+    "会話・作業・承認・支出・押して話す",
+    "Tailscale の中だけでつなぐ（tailscale serve の HTTPS）。スマホの紐づけは MediaRelay と同じペアリング",
+    "知らせは Web Push（題名と 1 行だけ。コードや差分は入れない）"
+   ],
+   "stack": [
+    "React",
+    "Vite",
+    "TypeScript",
+    "PWA",
+    "Web Push",
+    "Tailscale"
+   ],
+   "details": [
+    "使うには、PC に Altair を入れて動かし、スマホの Chrome で開いてペアリングする。",
+    "画面は Altair の web（PC の窓と共通）。リポジトリ：Ksan1333/Altair（非公開）"
+   ],
+   "icon": "icons/vega.png"
+  },
+  {
    "id": "taghunt",
    "name": "TagHunt",
    "tagline": "中古品・オタクグッズの新着を自宅の PC が巡回して、PC と iPhone に知らせる",

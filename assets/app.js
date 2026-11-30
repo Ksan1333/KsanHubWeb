@@ -95,6 +95,7 @@
 
   function statusOf(r) {
     if (r.ended) return [r.item.status || '終了', 'ended'];
+    if (r.item.kind === 'concept') return [r.item.statusLabel || '構想', 'none'];   // 入れるものがない行（Altair の画面の Vega など）
     return STATUS[r.item.kind] || ['', 'none'];
   }
 

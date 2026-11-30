@@ -30,7 +30,7 @@ const iconPath = (p) => {
 };
 
 const apps = (catalog.apps ?? []).map((a) => {
-  const o = pick(a, ['id', 'name', 'tagline', 'kind', 'group', 'color', 'features', 'stack', 'details']);
+  const o = pick(a, ['id', 'name', 'tagline', 'kind', 'statusLabel', 'group', 'color', 'features', 'stack', 'details']);   // statusLabel：入れるものがない行（concept）の札
   o.icon = iconPath(a.icon);
   if (a.kind === 'pages' && a.url) o.url = a.url;   // 公開ページの URL だけ（AWS のサイトの URL は catalog にもない）
   if (a.spec) o.spec = pick(a.spec, SPEC);
