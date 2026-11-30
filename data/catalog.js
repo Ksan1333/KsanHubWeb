@@ -459,13 +459,13 @@ window.KSANHUB_CATALOG = {
   },
   {
    "id": "iori",
-   "name": "Iori",
-   "tagline": "ローカル LLM を選ぶ・比べる・残すデスクトップチャット",
+   "name": "Deneb",
+   "tagline": "ローカル LLM を選ぶ・比べる・残すデスクトップチャット（旧 Iori）",
    "kind": "nsis",
    "group": "tauri",
    "color": "#E8A44A",
    "features": [
-    "Hugging Face の GGUF を検索し、自分の GPU で動くかを判定してから導入。会話は手元の SQLite にだけ保存（検索・タグ・分岐・書き出し）",
+    "Hugging Face の GGUF を検索し、自分の GPU で動くかを判定してから導入。会話は手元の SQLite にだけ保存（検索・タグ・分岐・書き出し）。分岐は会話の星図で見て切り替える",
     "同じ入力を 2 つのモデルへ送って並べて比べ、評価を記録。日本語の問題を自動で解かせて点数と速度を記録",
     "応答の一部を Kiln へプロンプトとして渡す（共有フォルダ）"
    ],
@@ -479,14 +479,14 @@ window.KSANHUB_CATALOG = {
     "Hugging Face"
    ],
    "details": [
-    "Iori 自体は推論せず、手元の Ollama か llama.cpp server に任せる。Ollama が止まっていれば起動し、閉じるときは Iori が起動した分を止める。外への通信は Hugging Face の検索だけ。",
+    "Deneb（1.2.0 までの名前は Iori）自体は推論せず、手元の Ollama か llama.cpp server に任せる。Ollama が止まっていれば起動し、閉じるときは Deneb が起動した分を止める。外への通信は Hugging Face の検索と、Ollama を入れるときの公式の GitHub Releases だけ（通信している間は窓の下の帯に出る）。",
     "リポジトリ：Ksan1333/Iori（非公開）"
    ],
-   "icon": "icons/iori.png",
+   "icon": "icons/deneb.png",
    "spec": {
     "env": "Windows 11（64 ビット）",
     "need": "Ollama 0.6 以降（上の帯の「Ollama を入れる」で入れられる）か、llama.cpp server",
-    "guide": "GPU の VRAM が多いほど大きいモデルが動く（Iori が「モデルのファイル＋会話の分＋1 GB」で判定する）。7〜8B の 4 ビット量子化なら VRAM 8 GB、14B なら 12〜16 GB くらい。VRAM の自動検出は NVIDIA（ほかは手入力）。足りないと CPU 併用で遅くなる。メモリ 16 GB 以上"
+    "guide": "GPU の VRAM が多いほど大きいモデルが動く（Deneb が「モデルのファイル＋会話の分＋1 GB」で判定する）。7〜8B の 4 ビット量子化なら VRAM 8 GB、14B なら 12〜16 GB くらい。VRAM の自動検出は NVIDIA（ほかは手入力）。足りないと CPU 併用で遅くなる。メモリ 16 GB 以上"
    }
   },
   {
