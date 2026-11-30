@@ -43,7 +43,8 @@ window.KSANHUB_CATALOG = {
     "フォルダ走査で作品を自動判定、内蔵の再生・閲覧",
     "集める：登録したサイトで選んでまとめて保存。保存した作品は再走査なしでライブラリと新着の整理へ。YouTube の再生リストから未保存の動画だけを yt-dlp で保存",
     "作者別：サイトのアカウントと手元の作品を同じ作者としてまとめ、全部保存・サイトの新着まで 1 画面で",
-    "整理計画とジャーナル。元のファイルは変更しない"
+    "整理計画とジャーナル。元のファイルは変更しない",
+    "スマホから見る（開発中。MediaRelay を統合）：常駐のサーバーで、iPhone のブラウザーと MediaShelf Pocket から棚の漫画を読む。巻をシリーズにまとめ、保存して外でも読める"
    ],
    "stack": [
     ".NET 10",
@@ -106,7 +107,8 @@ window.KSANHUB_CATALOG = {
    "features": [
     "画像・GIF・動画を2〜28列で一覧、検索・フィルタ・範囲選択",
     "AIでタグ・年齢区分・特徴ベクトルを分析、類似メディア表示",
-    "フォルダ・ゴミ箱・一括編集、Xからのメディア保存、ZIP/PDFの本"
+    "フォルダ・ゴミ箱・一括編集、Xからのメディア保存、ZIP/PDFの本",
+    "PC の MediaShelf の棚を読む・保存して外で読む、写真・動画を撮影日時を変えずに PC とやり取り（開発中。MediaRelay の Android 版を統合）"
    ],
    "stack": [
     "Kotlin",
@@ -182,35 +184,6 @@ window.KSANHUB_CATALOG = {
     "need": "GitHub のトークン（classic・repo）。KsanHub に「この提供元のアプリを許可」",
     "optional": "Basho（Web版）のバックアップにはオーナーの鍵と端末の保存先のフォルダー、配置が最新かを見るには各サイトの URL",
     "guide": "軽いアプリで、ふつうのスマホで足りる"
-   }
-  },
-  {
-   "id": "mediarelay-android",
-   "name": "MediaRelay（Android 版）",
-   "tagline": "自宅の PC の MediaRelay とスマホの間で、写真・動画を撮影日時を変えずにやり取り",
-   "kind": "android",
-   "group": "android",
-   "color": "#111111",
-   "features": [
-    "PC の公開フォルダーを見て、写真・動画をスマホに保存（撮影日時は DATE_TAKEN に入れる）",
-    "撮った写真・動画を、Wi-Fi のときに PC へ自動で送る（1 時間ごと・開いたとき・「今すぐ送る」）。ほかのアプリの「共有」からも送れる",
-    "PC は mDNS で見つけ、PC に出る 6 桁のコードでつなぐ。自宅の LAN の中だけで、クラウドは使わない"
-   ],
-   "stack": [
-    "Kotlin",
-    "Jetpack Compose",
-    "WorkManager",
-    "Media3"
-   ],
-   "details": [
-    "APK は PC 版と同じ Ksan1333/MediaRelay-releases。KsanHub の Android 版で入れる・更新する。実機ではまだ試していない。",
-    "リポジトリ：Ksan1333/MediaRelay（非公開）"
-   ],
-   "icon": "icons/mediarelay.png",
-   "spec": {
-    "env": "Android 11 以上",
-    "need": "自宅の PC で動く MediaRelay（PC 版）と、同じ Wi-Fi（LAN）",
-    "guide": "受け取る写真・動画の分の空き"
    }
   },
   {
@@ -480,44 +453,13 @@ window.KSANHUB_CATALOG = {
    ],
    "details": [
     "Deneb（1.2.0 までの名前は Iori）自体は推論せず、手元の Ollama か llama.cpp server に任せる。Ollama が止まっていれば起動し、閉じるときは Deneb が起動した分を止める。外への通信は Hugging Face の検索と、Ollama を入れるときの公式の GitHub Releases だけ（通信している間は窓の下の帯に出る）。",
-    "リポジトリ：Ksan1333/Iori（非公開）"
+    "リポジトリ：Ksan1333/Deneb（非公開）"
    ],
    "icon": "icons/deneb.png",
    "spec": {
     "env": "Windows 11（64 ビット）",
     "need": "Ollama 0.6 以降（上の帯の「Ollama を入れる」で入れられる）か、llama.cpp server",
     "guide": "GPU の VRAM が多いほど大きいモデルが動く（Deneb が「モデルのファイル＋会話の分＋1 GB」で判定する）。7〜8B の 4 ビット量子化なら VRAM 8 GB、14B なら 12〜16 GB くらい。VRAM の自動検出は NVIDIA（ほかは手入力）。足りないと CPU 併用で遅くなる。メモリ 16 GB 以上"
-   }
-  },
-  {
-   "id": "mediarelay",
-   "name": "MediaRelay（PC 版）",
-   "tagline": "自宅の PC に入れて、スマホ・別の PC・iPhone と写真・動画をやり取り（撮影日時・作成日時・更新日時を変えずに転送）",
-   "kind": "nsis",
-   "group": "tauri",
-   "color": "#111111",
-   "features": [
-    "窓とタスクトレイを持ち、中で HTTP サーバーを動かす（窓を閉じてもトレイに残る）。スマホは MediaRelay（Android 版）、iPhone や別の PC はブラウザーで同じ画面",
-    "転送しても撮影日時・作成日時・更新日時が変わらない（中身はバイト列のまま送り、受け取った側で日時を書き戻す）",
-    "PC に出る 6 桁のコードで端末をつなぐ。通信は自宅の LAN の中だけで、クラウドは使わない"
-   ],
-   "stack": [
-    "Tauri 2",
-    "Rust",
-    "axum",
-    "SQLite",
-    "ffmpeg"
-   ],
-   "details": [
-    "Release は公開の Ksan1333/MediaRelay-releases（Android 版と同じ）。窓・トレイ・アプリ内の更新は実機ではまだ試していない。",
-    "リポジトリ：Ksan1333/MediaRelay（非公開）"
-   ],
-   "icon": "icons/mediarelay.png",
-   "spec": {
-    "env": "Windows 10／11（64 ビット）。つなぐ端末と同じ自宅の LAN",
-    "need": "WebView2 Runtime（Windows 11 は標準）",
-    "optional": "ffmpeg（HEIC の表示と動画のサムネイル。なくても転送はできる）",
-    "guide": "やり取りする間は動かしておく PC。受け取る写真・動画の分の空き"
    }
   },
   {
@@ -643,6 +585,27 @@ window.KSANHUB_CATALOG = {
   }
  ],
  "ended": [
+  {
+   "id": "mediarelay",
+   "name": "MediaRelay",
+   "tagline": "自宅の PC とスマホ・iPhone の間で、写真・動画を撮影日時を変えずにやり取り（PC 版・Android 版・ブラウザー）",
+   "status": "MediaShelf に統合",
+   "version": "v0.2.1",
+   "endedOn": "2026-11-30",
+   "color": "#111111",
+   "features": [
+    "PC は窓とタスクトレイを持ち、中で HTTP サーバーを動かす。スマホは Android 版、iPhone や別の PC はブラウザーで同じ画面",
+    "転送しても撮影日時・作成日時・更新日時が変わらない（中身はバイト列のまま送り、受け取った側で日時を書き戻す）。撮った写真の自動送信、家の外からは Tailscale",
+    "2026-11-30 に MediaShelf への統合を決めた。PC のサーバーは MediaShelf に、Android 版は MediaShelf Pocket に、ブラウザーの画面は MediaShelf の Web 版に移す（移し終えるまでは今のアプリを使う）"
+   ],
+   "stack": [
+    "Tauri 2",
+    "Rust",
+    "Kotlin"
+   ],
+   "repo": "Ksan1333/MediaRelay",
+   "icon": "icons/mediarelay.png"
+  },
   {
    "id": "utsushi",
    "name": "Utsushi",

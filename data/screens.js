@@ -288,28 +288,6 @@ window.KSANHUB_SCREENS = {
    "note": "本物の画面に、架空のモデルと GPU を入れて撮りました（アイコンは似た形で代用）"
   }
  ],
- "mediarelay": [
-  {
-   "title": "PC の窓",
-   "src": "screens/mediarelay-1.webp",
-   "windowTitle": "MediaRelay",
-   "w": 1600,
-   "h": 1013,
-   "frame": "window",
-   "real": true,
-   "theme": "dark",
-   "note": "本物の画面に、架空の写真とフォルダーを入れて撮りました"
-  },
-  {
-   "title": "iPhone",
-   "src": "screens/mediarelay-2.webp",
-   "w": 780,
-   "h": 1688,
-   "frame": "phone",
-   "real": true,
-   "note": "同じ PC に iPhone のブラウザーからつないだところです（架空の写真）"
-  }
- ],
  "taghunt": [
   {
    "title": "新着",
@@ -363,15 +341,6 @@ window.KSANHUB_SCREENS = {
   {
    "title": "アプリ一覧",
    "src": "screens/ksanhub-android-1.webp",
-   "w": 780,
-   "h": 1688,
-   "frame": "phone"
-  }
- ],
- "mediarelay-android": [
-  {
-   "title": "PC のフォルダー",
-   "src": "screens/mediarelay-android-1.webp",
    "w": 780,
    "h": 1688,
    "frame": "phone"
