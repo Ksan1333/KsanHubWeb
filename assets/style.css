@@ -4,8 +4,8 @@
 :root {
   --bg: #F4F5F8;
   --ink: #1B2230;
-  --muted: #6B7383;
-  --faint: #8A92A1;
+  --muted: #646C7B;
+  --faint: #646C7B;
   --line: #E4E7ED;
   --card-line: #E6E8EE;
   --accent: #3A5BD9;
@@ -180,7 +180,7 @@ img { display: block; }
 .frame-land img { border-radius: 18px; }
 .shot-caption { margin-top: 10px; color: var(--muted); font-size: 13px; text-align: center; }
 .shot-caption .kind { display: inline-block; margin-right: 8px; border-radius: 6px; padding: 0 7px; background: #F1F3F7; color: #5D6676; font-size: 12px; }
-.shot-caption .kind.real { background: #E3F4EC; color: #1F8A5B; }
+.shot-caption .kind.real { background: #E3F4EC; color: #16704A; }
 
 /* 説明（特徴・技術・使うのに必要なもの・補足） */
 .info { min-width: 0; }
