@@ -460,9 +460,15 @@ window.KSANHUB_CATALOG = {
    ],
    "details": [
     "使うには、PC に Altair を入れて動かし、スマホの Chrome で開いてペアリングする。",
-    "画面は Altair の web（PC の窓と共通）。リポジトリ：Ksan1333/Altair（非公開）"
+    "画面は Altair の web（PC の窓と共通）。",
+    "リポジトリ：Ksan1333/Altair（非公開）"
    ],
-   "icon": "icons/vega.png"
+   "icon": "icons/vega.png",
+   "spec": {
+    "env": "Android の Chrome（ホーム画面に置く PWA）",
+    "need": "PC で動いている Altair、スマホと PC の両方の Tailscale",
+    "guide": "PC を付けたままにしておく（PC が止まっていると使えない）"
+   }
   },
   {
    "id": "taghunt",
