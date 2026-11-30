@@ -44,7 +44,7 @@ window.KSANHUB_CATALOG = {
     "集める：登録したサイトで選んでまとめて保存。保存した作品は再走査なしでライブラリと新着の整理へ。YouTube の再生リストから未保存の動画だけを yt-dlp で保存",
     "作者別：サイトのアカウントと手元の作品を同じ作者としてまとめ、全部保存・サイトの新着まで 1 画面で",
     "整理計画とジャーナル。元のファイルは変更しない",
-    "スマホから見る（開発中。MediaRelay を統合）：常駐のサーバーで、iPhone のブラウザーと MediaShelf Pocket から棚の漫画を読む。巻をシリーズにまとめ、保存して外でも読める"
+    "スマホから見る（開発中。MediaRelay を統合）：常駐のサーバーで、iPhone のブラウザー（MediaShelf Go）と MediaShelf Pocket から棚の漫画を読む。巻をシリーズにまとめ、保存して外でも読める"
    ],
    "stack": [
     ".NET 10",
@@ -596,7 +596,7 @@ window.KSANHUB_CATALOG = {
    "features": [
     "PC は窓とタスクトレイを持ち、中で HTTP サーバーを動かす。スマホは Android 版、iPhone や別の PC はブラウザーで同じ画面",
     "転送しても撮影日時・作成日時・更新日時が変わらない（中身はバイト列のまま送り、受け取った側で日時を書き戻す）。撮った写真の自動送信、家の外からは Tailscale",
-    "2026-11-30 に MediaShelf への統合を決めた。PC のサーバーは MediaShelf に、Android 版は MediaShelf Pocket に、ブラウザーの画面は MediaShelf の Web 版に移す（移し終えるまでは今のアプリを使う）"
+    "2026-11-30 に MediaShelf への統合を決めた。PC のサーバーは MediaShelf に、Android 版は MediaShelf Pocket に、ブラウザーの画面は iPhone 向けの MediaShelf Go に移す（移し終えるまでは今のアプリを使う）"
    ],
    "stack": [
     "Tauri 2",
