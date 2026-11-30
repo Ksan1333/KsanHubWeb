@@ -60,7 +60,7 @@
   const apps = catalog.apps || [];
   const ended = catalog.ended || [];
   const count = apps.filter((a) => a.kind !== 'self' && a.kind !== 'concept').length;
-  document.getElementById('sub').textContent = `アプリ ${count} 本 ・ 行を開くと、そのアプリの画面の例が出ます`;
+  document.getElementById('sub').textContent = `アプリ ${count} 本 ・ アプリを押すと、その画面の例が出ます`;
 
   const groups = (catalog.groups || []).map((g) => ({ ...g, items: apps.filter((a) => a.group === g.id) }));
   const rest = apps.filter((a) => !(catalog.groups || []).some((g) => g.id === a.group));
@@ -125,6 +125,8 @@
 
   function toggle(r, fromUser) {
     r.open = !r.open;
+    // スマホの幅では行を 2 列のタイルにして、開いたカードだけ横幅いっぱいに広げる（style.css の .item.open）
+    r.holder.classList.toggle('open', r.open);
     if (r.open) renderCard(r); else renderRow(r);
     if (fromUser) {
       if (r.open) history.replaceState(null, '', `#${r.item.id}`);
