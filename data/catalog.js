@@ -447,7 +447,7 @@ window.KSANHUB_CATALOG = {
    "features": [
     "KsanHub-<版>-Setup.exe で入れる（管理者権限なし）。新しい PC では GitHub CLI の用意とログインまで画面の案内で進む",
     "非公開リポジトリの Release のインストーラーで Windows アプリを入れる・更新する・消す・起動する。KsanHub 自身も同じ方法で更新",
-    "ReviewInsight・Kurashi・Basho（Web版）をこの PC の裏で AWS に配置し、配置が最新か確認。各アプリのデータを、アプリごとに必要なときだけバックアップ（自動では取らない）。プロジェクト一覧も内蔵"
+    "Kurashi・Basho（Web版）・Exit Interview（部屋サーバー）をこの PC の裏で AWS に配置し、配置が最新か確認。各アプリのデータを、アプリごとに必要なときだけバックアップ（自動では取らない）。プロジェクト一覧も内蔵"
    ],
    "stack": [
     ".NET 10",
