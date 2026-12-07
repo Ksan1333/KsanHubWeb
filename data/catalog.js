@@ -372,7 +372,7 @@ window.KSANHUB_CATALOG = {
    "tagline": "自宅の PC に常駐する、自分専用の AI アシスタント（開発中）",
    "kind": "nsis",
    "group": "tauri",
-   "color": "#0F1014",
+   "color": "#0F6E56",
    "features": [
     "声で会話する（ホットキーか起動語「アルタイル」）",
     "開発を手伝う：会話で頼むと、コードの編集を OpenCode に任せ、差分・承認を窓で見る",
@@ -402,43 +402,6 @@ window.KSANHUB_CATALOG = {
     "need": "WebView2 Runtime（Windows 11 は標準）",
     "optional": "OpenCode（コードの編集）・VOICEVOX エンジン（読み上げ）・Ollama（Deneb の会話）",
     "guide": "常駐するので、PC を付けたままにしておく。API の鍵は Windows の資格情報マネージャーに置く"
-   }
-  },
-  {
-   "id": "taghunt",
-   "name": "TagHunt",
-   "tagline": "中古品・オタクグッズの新着を自宅の PC が巡回して、PC と iPhone に知らせる",
-   "kind": "nsis",
-   "group": "node",
-   "color": "#1C2B45",
-   "features": [
-    "16 サイト（メルカリ・Yahoo!オークション・ラクマ・ジモティー・駿河屋・まんだらけ・らしんばん・秋コミ・メロンブックス・とらのあな・BOOTH・ホビーストック・きゃらON！・ゲーマーズ・アニメイト など）を、条件ごとに 1 時間以上の間隔で、1 ページずつ巡回",
-    "新着、★を付けた出品の値下げ、見張っている商品ページの入荷を、PC と iPhone にプッシュ通知（iPhone からは Tailscale で開く）",
-    "オタクグッズ向け：状態・グッズの種類・まとめ売りとランダムの区別・作品名やキャラ名の別名で絞る",
-    "AI（任意。Ollama など）：文章から条件を作る、新着に★1〜5 と短評"
-   ],
-   "stack": [
-    "Node.js",
-    "Express",
-    "Playwright（Edge）",
-    "SQLite",
-    "Web Push",
-    "PWA",
-    "Ollama（任意）",
-    ".NET 10",
-    "WinForms",
-    "NSIS"
-   ],
-   "details": [
-    "インストーラー（TagHunt-版-Setup.exe）で %LOCALAPPDATA%\\Programs\\TagHunt に入る。起動するとタスクトレイに常駐し、同梱の Node.js でサーバーを画面なしで動かす。右クリックで「終了」「サインインしたら自動で起動」など。タスクトレイとインストーラーは実機ではまだ試していない。",
-    "リポジトリ：Ksan1333/TagHunt（非公開）"
-   ],
-   "icon": "icons/taghunt.png",
-   "spec": {
-    "env": "Windows 11（64 ビット）。巡回する間は動かしておく PC",
-    "need": "Microsoft Edge（Windows に標準。巡回に使う）。Node.js と .NET はインストーラーに同梱",
-    "optional": "Tailscale（iPhone から開き、通知を受け取る）。OpenAI 互換の LLM（Ollama・LM Studio など。文章から条件を作る・新着の評価）",
-    "guide": "メモリ 8 GB 以上（巡回の間だけ、画面に出ない Edge が数百 MB 使う）。PC がスリープ中・電源オフの間は巡回しない"
    }
   },
   {
@@ -590,6 +553,28 @@ window.KSANHUB_CATALOG = {
   }
  ],
  "ended": [
+  {
+   "id": "taghunt",
+   "name": "TagHunt",
+   "tagline": "中古品・オタクグッズの新着を自宅の PC が巡回して、PC と iPhone に知らせる",
+   "status": "終了",
+   "version": "v1.1.2",
+   "endedOn": "2026-12-07",
+   "color": "#1C2B45",
+   "features": [
+    "フリマ・オークション・中古ショップなど 16 サイトを、条件ごとに 1 時間以上の間隔で巡回し、新着・値下げ・入荷を PC と iPhone にプッシュ通知",
+    "オタクグッズ向けの絞り込み（状態・グッズの種類・まとめ売り・作品名やキャラ名の別名）と、任意のローカル AI による条件作り・新着の評価"
+   ],
+   "stack": [
+    "Node.js",
+    "Playwright（Edge）",
+    "SQLite",
+    ".NET 10",
+    "NSIS"
+   ],
+   "repo": "Ksan1333/TagHunt",
+   "icon": "icons/taghunt.png"
+  },
   {
    "id": "iori",
    "name": "Deneb",
