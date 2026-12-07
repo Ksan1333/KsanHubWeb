@@ -32,37 +32,6 @@ window.KSANHUB_CATALOG = {
  ],
  "apps": [
   {
-   "id": "reviewinsight",
-   "name": "ReviewInsight",
-   "tagline": "作業実績とレビュー指摘の記録・分析（Web版 v2）",
-   "kind": "web",
-   "group": "web",
-   "color": "#2F75E8",
-   "features": [
-    "年度・案件・工程ごとの作業時間とステップ数、人日・人月換算",
-    "レビュー指摘を記録し、次回の確認観点・チェックシートに活かす",
-    "PC・スマホのブラウザで同じデータ。オフラインでも記録できる"
-   ],
-   "stack": [
-    "CloudFront",
-    "S3",
-    "Cognito",
-    "Lambda",
-    "DynamoDB",
-    "SAM"
-   ],
-   "details": [
-    "native-v2 ブランチ。ap-northeast-1（東京）に配置し、KsanHub の「AWS に配置」で更新する。",
-    "リポジトリ：Ksan1333/ReviewInsight（非公開）"
-   ],
-   "icon": "icons/reviewinsight.png",
-   "spec": {
-    "env": "PC・スマホの新しめのブラウザー（Chrome・Edge・Safari）",
-    "need": "招待されたアカウント（ログインして使う）",
-    "guide": "インストールは要らない"
-   }
-  },
-  {
    "id": "kurashi",
    "name": "Kurashi",
    "tagline": "食事と運動の習慣を毎日記録（旧 習慣ログ）",
@@ -305,6 +274,36 @@ window.KSANHUB_CATALOG = {
    }
   },
   {
+   "id": "reviewinsight",
+   "name": "ReviewInsight",
+   "tagline": "作業実績とレビュー指摘の記録・分析（PC 版）",
+   "kind": "nsis",
+   "group": "tauri",
+   "color": "#2F75E8",
+   "features": [
+    "年度・案件・工程ごとの作業時間とステップ数、人日・人月換算",
+    "レビュー指摘を記録し、次回の確認観点・チェックシートに活かす",
+    "データはこの PC の %USERPROFILE%.ksanhubReviewInsight にだけ置く（ログイン・同期なし）"
+   ],
+   "stack": [
+    "Tauri 2",
+    "Rust",
+    "JavaScript",
+    "SQLite（sql.js）"
+   ],
+   "details": [
+    "2026-12-07 に Web 版（AWS）から PC 版に切り出した（スマホから使わないため）。画面は Web 版 v2 と同じ。native-v2 ブランチの v2/desktop。",
+    "Web 版のデータは、Web 版の「全データを保存」で書き出し、PC 版の「内容を確認して復元」で読み込む。AWS の Web 版は、移し終えたら片付ける（それまでは残っている）。",
+    "リポジトリ：Ksan1333/ReviewInsight（非公開）"
+   ],
+   "icon": "icons/reviewinsight.png",
+   "spec": {
+    "env": "Windows 11（64 ビット）",
+    "need": "WebView2 Runtime（Windows 11 は標準）",
+    "guide": "ログインは要らない。データはこの PC の中だけ"
+   }
+  },
+  {
    "id": "notoha",
    "name": "Notoha",
    "tagline": "ローカルファーストのノート・Webクリップ",
@@ -368,38 +367,6 @@ window.KSANHUB_CATALOG = {
    }
   },
   {
-   "id": "iori",
-   "name": "Deneb",
-   "tagline": "ローカル LLM を選ぶ・比べる・残すデスクトップチャット（旧 Iori）",
-   "kind": "nsis",
-   "group": "tauri",
-   "color": "#E8A44A",
-   "features": [
-    "Hugging Face の GGUF を検索し、自分の GPU で動くかを判定してから導入。会話は手元の SQLite にだけ保存（検索・タグ・分岐・書き出し）。分岐は会話の星図で見て切り替える",
-    "同じ入力を 2 つのモデルへ送って並べて比べ、評価を記録。日本語の問題を自動で解かせて点数と速度を記録",
-    "応答の一部を Kiln へプロンプトとして渡す（共有フォルダ）"
-   ],
-   "stack": [
-    "Tauri 2",
-    "React",
-    "Rust",
-    "SQLite",
-    "Ollama",
-    "llama.cpp",
-    "Hugging Face"
-   ],
-   "details": [
-    "Deneb（1.2.0 までの名前は Iori）自体は推論せず、手元の Ollama か llama.cpp server に任せる。Ollama が止まっていれば起動し、閉じるときは Deneb が起動した分を止める。外への通信は Hugging Face の検索と、Ollama を入れるときの公式の GitHub Releases だけ（通信している間は窓の下の帯に出る）。",
-    "リポジトリ：Ksan1333/Deneb（非公開）"
-   ],
-   "icon": "icons/deneb.png",
-   "spec": {
-    "env": "Windows 11（64 ビット）",
-    "need": "Ollama 0.6 以降（上の帯の「Ollama を入れる」で入れられる）か、llama.cpp server",
-    "guide": "GPU の VRAM が多いほど大きいモデルが動く（Deneb が「モデルのファイル＋会話の分＋1 GB」で判定する）。7〜8B の 4 ビット量子化なら VRAM 8 GB、14B なら 12〜16 GB くらい。VRAM の自動検出は NVIDIA（ほかは手入力）。足りないと CPU 併用で遅くなる。メモリ 16 GB 以上"
-   }
-  },
-  {
    "id": "altair",
    "name": "Altair",
    "tagline": "自宅の PC に常駐する、自分専用の AI アシスタント（開発中）",
@@ -407,11 +374,11 @@ window.KSANHUB_CATALOG = {
    "group": "tauri",
    "color": "#0F1014",
    "features": [
-    "声で会話する（PC はホットキーか起動語「アルタイル」、スマホは Vega の「押して話す」）",
-    "開発を手伝う：コードの編集は OpenCode に任せ、タスク・差分・承認を PC と Vega で見る",
-    "先回りして知らせる・覚えている・長い作業を任されて自分で進める",
+    "声で会話する（ホットキーか起動語「アルタイル」）",
+    "開発を手伝う：会話で頼むと、コードの編集を OpenCode に任せ、差分・承認を窓で見る",
+    "先回りして知らせる・覚えている・KsanHub のアプリの様子とバックアップを道具で扱う",
     "AI の支出を円で見せ、上限で止める（普段のモデルは DeepSeek）",
-    "通信は自宅の PC と Tailscale の中だけ（インターネットには公開しない）"
+    "完全ローカルの会話 Deneb（旧アプリ）を中に持つ。内蔵サーバーは 127.0.0.1 だけで待ち、インターネットには公開しない"
    ],
    "stack": [
     "Tauri 2",
@@ -422,7 +389,7 @@ window.KSANHUB_CATALOG = {
     "SQLite",
     "OpenCode",
     "DeepSeek",
-    "Tailscale"
+    "Ollama"
    ],
    "details": [
     "今は M1（土台）を作っている（0.1.0）。Release はまだない。",
@@ -433,41 +400,8 @@ window.KSANHUB_CATALOG = {
    "spec": {
     "env": "Windows 11（64 ビット）",
     "need": "WebView2 Runtime（Windows 11 は標準）",
-    "optional": "Tailscale（スマホの Vega から使うとき）・OpenCode（コードの編集）・VOICEVOX エンジン（読み上げ）",
+    "optional": "OpenCode（コードの編集）・VOICEVOX エンジン（読み上げ）・Ollama（Deneb の会話）",
     "guide": "常駐するので、PC を付けたままにしておく。API の鍵は Windows の資格情報マネージャーに置く"
-   }
-  },
-  {
-   "id": "vega",
-   "name": "Vega",
-   "tagline": "Altair のスマホの画面（Chrome の PWA。Altair が配るので、入れるものはない）",
-   "kind": "concept",
-   "statusLabel": "Altair の画面",
-   "group": "tauri",
-   "color": "#0F1014",
-   "features": [
-    "会話・作業・承認・支出・押して話す",
-    "Tailscale の中だけでつなぐ（tailscale serve の HTTPS）。スマホの紐づけは MediaRelay と同じペアリング",
-    "知らせは Web Push（題名と 1 行だけ。コードや差分は入れない）"
-   ],
-   "stack": [
-    "React",
-    "Vite",
-    "TypeScript",
-    "PWA",
-    "Web Push",
-    "Tailscale"
-   ],
-   "details": [
-    "使うには、PC に Altair を入れて動かし、スマホの Chrome で開いてペアリングする。",
-    "画面は Altair の web（PC の窓と共通）。",
-    "リポジトリ：Ksan1333/Altair（非公開）"
-   ],
-   "icon": "icons/vega.png",
-   "spec": {
-    "env": "Android の Chrome（ホーム画面に置く PWA）",
-    "need": "PC で動いている Altair、スマホと PC の両方の Tailscale",
-    "guide": "PC を付けたままにしておく（PC が止まっていると使えない）"
    }
   },
   {
@@ -656,6 +590,30 @@ window.KSANHUB_CATALOG = {
   }
  ],
  "ended": [
+  {
+   "id": "iori",
+   "name": "Deneb",
+   "tagline": "ローカル LLM を選ぶ・比べる・残すデスクトップチャット（旧 Iori）",
+   "status": "Altair に統合",
+   "endedOn": "2026-12-07",
+   "color": "#E8A44A",
+   "features": [
+    "Hugging Face の GGUF を検索し、自分の GPU で動くかを判定してから導入。会話は手元の SQLite にだけ保存（検索・タグ・分岐・書き出し）。分岐は会話の星図で見て切り替える",
+    "同じ入力を 2 つのモデルへ送って並べて比べ、評価を記録。日本語の問題を自動で解かせて点数と速度を記録",
+    "2026-12-07 に Altair へ統合した（Altair の窓のサイドバーの Deneb から開く）。データは今までどおり %USERPROFILE%.ksanhubDeneb で、Altair の機能とは混ぜない"
+   ],
+   "stack": [
+    "Tauri 2",
+    "React",
+    "Rust",
+    "SQLite",
+    "Ollama",
+    "llama.cpp",
+    "Hugging Face"
+   ],
+   "repo": "Ksan1333/Deneb",
+   "icon": "icons/deneb.png"
+  },
   {
    "id": "mediarelay",
    "name": "MediaRelay",
