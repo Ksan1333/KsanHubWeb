@@ -135,11 +135,11 @@ window.KSANHUB_CATALOG = {
     "GitHub Pages"
    ],
    "details": [
-    "公開リポジトリ。https://ksan1333.github.io/kardashev-map/ で公開し、KsanHub の「サイトを開く」で開く。",
+    "公開リポジトリ。https://map.ksan1333.com/ で公開し、KsanHub の「サイトを開く」で開く。",
     "リポジトリ：Ksan1333/kardashev-map（公開）"
    ],
    "icon": "icons/kardashev-map.png",
-   "url": "https://ksan1333.github.io/kardashev-map/",
+   "url": "https://map.ksan1333.com/",
    "spec": {
     "env": "PC・スマホのブラウザー（WebGL が使えるもの）",
     "need": "なし（公開ページ）",
@@ -165,13 +165,13 @@ window.KSANHUB_CATALOG = {
     "GitHub Pages"
    ],
    "details": [
-    "公開リポジトリ。https://ksan1333.github.io/ap-lab/ で公開し、KsanHub の「サイトを開く」で開く。ビルドなしの静的なページ。",
+    "公開リポジトリ。https://ap.ksan1333.com/ で公開し、KsanHub の「サイトを開く」で開く。ビルドなしの静的なページ。",
     "過去問は IPA が公表している問題冊子・解答例を使い、各問に出典を出す（IPA は許諾・使用料を不要としている）。教科書・解説・オリジナル問題・分野と論点の分類・頻出度はこのサイトが作ったもの。",
     "オフライン用のファイル一覧（offline.json・version.json）と、サイトで使う文字だけに減らしたフォントは、内容を変えたらコミットの前に tools/build_offline.py で作り直す（Actions は使わない）。",
     "リポジトリ：Ksan1333/ap-lab（公開）"
    ],
    "icon": "icons/ap-lab.png",
-   "url": "https://ksan1333.github.io/ap-lab/",
+   "url": "https://ap.ksan1333.com/",
    "spec": {
     "env": "PC・スマホのブラウザー",
     "need": "なし（公開ページ）",
@@ -196,12 +196,12 @@ window.KSANHUB_CATALOG = {
     "GitHub Pages"
    ],
    "details": [
-    "公開リポジトリ。https://ksan1333.github.io/KsanHubWeb/ で公開し、KsanHub の「サイトを開く」で開く。",
+    "公開リポジトリ。https://ksan1333.com/ で公開し、KsanHub の「サイトを開く」で開く。",
     "一覧（data/catalog.js・icons）は、この catalog.json と icons/ から node tools/sync-catalog.mjs で写す（直接は直さない）。新しいアプリには画面の例（data/screens.js）も足す。",
     "リポジトリ：Ksan1333/KsanHubWeb（公開）"
    ],
    "icon": "icons/hub.png",
-   "url": "https://ksan1333.github.io/KsanHubWeb/",
+   "url": "https://ksan1333.com/",
    "spec": {
     "env": "PC・スマホのブラウザー",
     "need": "なし（公開ページ）"
