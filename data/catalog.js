@@ -244,6 +244,39 @@ window.KSANHUB_CATALOG = {
    }
   },
   {
+   "id": "mediashelf-go",
+   "name": "MediaShelf Go",
+   "tagline": "MediaShelf の iPhone 向けの画面（ブラウザーで開く PWA。MediaShelf が配るので、入れるものはない）",
+   "kind": "concept",
+   "statusLabel": "MediaShelf の画面",
+   "group": "net",
+   "color": "#D85A30",
+   "features": [
+    "PC の棚の漫画を、登録したフォルダーからたどって読む。シリーズと巻をまとめ、巻ごとに読んで、端で隣の巻へ移る。続きから・しおり",
+    "端末にダウンロードして、外でも PC なしで読む（長押しのメニューから）",
+    "転送：PC の公開フォルダーの写真・動画を見る・撮影日時を変えずに保存する、スマホから PC へ送る（MediaRelay の Web の画面を移した）"
+   ],
+   "stack": [
+    "HTML",
+    "JavaScript",
+    "PWA",
+    "Service Worker",
+    "ASP.NET Core（MediaShelf の中のサーバー）",
+    "Tailscale"
+   ],
+   "details": [
+    "使うには、PC の MediaShelf の「ツール › スマホから見る」でサーバーを動かし、iPhone の Safari で開いてペアリングする。",
+    "画面とサーバーは MediaShelf のリポジトリの中にある（MediaShelf と一緒に更新される）。",
+    "リポジトリ：Ksan1333/MediaShelf（非公開）"
+   ],
+   "icon": "icons/mediashelf-go.png",
+   "spec": {
+    "env": "iPhone の Safari（ホーム画面に置く PWA）。PC のブラウザーでも開ける",
+    "need": "PC で動いている MediaShelf（スマホから見るのサーバー）と、スマホと PC の両方の Tailscale",
+    "guide": "PC を付けたままにしておく（保存した作品は、PC が止まっていても読める）"
+   }
+  },
+  {
    "id": "instavault",
    "name": "InstaVault",
    "tagline": "許可を得た Instagram アカウントの投稿をローカルに保存・閲覧",
@@ -309,7 +342,7 @@ window.KSANHUB_CATALOG = {
    "tagline": "ローカルファーストのノート・Webクリップ",
    "kind": "nsis",
    "group": "tauri",
-   "color": "#4E7A50",
+   "color": "#D85A30",
    "features": [
     "本文はMarkdown／テキストで保存し、SQLiteは再構築できる索引",
     "内部リンク・バックリンク、Notion風のノートDB表",

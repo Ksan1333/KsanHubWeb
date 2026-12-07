@@ -319,6 +319,17 @@ window.KSANHUB_SCREENS = {
    "note": "同じ画面をスマホの幅で見たところです（iPhone からは Tailscale で開く）"
   }
  ],
+ "mediashelf-go": [
+  {
+   "title": "ギャラリー",
+   "src": "screens/mediashelf-go-1.webp",
+   "w": 780,
+   "h": 1688,
+   "frame": "phone",
+   "real": true,
+   "note": "本物の画面を、架空の棚を返す確認用のサーバーで撮りました"
+  }
+ ],
  "mediashelf-pocket": [
   {
    "title": "ホーム",
