@@ -32,38 +32,6 @@ window.KSANHUB_CATALOG = {
  ],
  "apps": [
   {
-   "id": "kurashi",
-   "name": "Kurashi",
-   "tagline": "食事と運動の習慣を毎日記録（旧 習慣ログ）",
-   "kind": "web",
-   "group": "web",
-   "color": "#2F7D5B",
-   "features": [
-    "時間帯ごとの習慣チェック（連続日数・数値の記録）、運動日の自動配置、チートデイ、体重グラフ、食事写真",
-    "5週間カレンダー・達成率・AI の週まとめ、Claude との相談と編集できるガイド",
-    "Web Push の通知、週1回のバックアップ、オフラインでも記録。スマホ・PC で同じ記録。記録と食事の写真は KsanHub（PC 版）で必要なときに PC にもバックアップ（自動では取らない）"
-   ],
-   "stack": [
-    "Lambda (Node.js 22)",
-    "関数URL",
-    "DynamoDB",
-    "S3",
-    "EventBridge",
-    "PWA"
-   ],
-   "details": [
-    "ap-northeast-1（東京）に配置し、KsanHub の「AWS に配置」で更新する（データ・URL・合言葉は変わらない）。バックアップ（記録と食事の写真）は KsanHub（PC 版）が API から取る。",
-    "リポジトリ：Ksan1333/Kurashi（非公開）"
-   ],
-   "icon": "icons/kurashi.png",
-   "spec": {
-    "env": "スマホ・PC のブラウザー（ホーム画面に追加して使う）",
-    "need": "合言葉",
-    "optional": "通知を受けるならブラウザーの通知の許可（iPhone はホーム画面に追加したときだけ）",
-    "guide": "インストールは要らない"
-   }
-  },
-  {
    "id": "basho-web",
    "name": "Basho（Web版）",
    "tagline": "旅行の計画・写真・支出をブラウザで記録し、仲間と共有",
@@ -447,7 +415,7 @@ window.KSANHUB_CATALOG = {
    "features": [
     "KsanHub-<版>-Setup.exe で入れる（管理者権限なし）。新しい PC では GitHub CLI の用意とログインまで画面の案内で進む",
     "非公開リポジトリの Release のインストーラーで Windows アプリを入れる・更新する・消す・起動する。KsanHub 自身も同じ方法で更新",
-    "Kurashi・Basho（Web版）・Exit Interview（部屋サーバー）をこの PC の裏で AWS に配置し、配置が最新か確認。各アプリのデータを、アプリごとに必要なときだけバックアップ（自動では取らない）。プロジェクト一覧も内蔵"
+    "Basho（Web版）・Exit Interview（部屋サーバー）をこの PC の裏で AWS に配置し、配置が最新か確認。各アプリのデータを、アプリごとに必要なときだけバックアップ（自動では取らない）。プロジェクト一覧も内蔵"
    ],
    "stack": [
     ".NET 10",
@@ -586,6 +554,27 @@ window.KSANHUB_CATALOG = {
   }
  ],
  "ended": [
+  {
+   "id": "kurashi",
+   "name": "Kurashi",
+   "tagline": "食事と運動の習慣を毎日記録（旧 習慣ログ）",
+   "status": "終了",
+   "endedOn": "2026-12-08",
+   "color": "#2F7D5B",
+   "features": [
+    "時間帯ごとの習慣チェック（連続日数・数値の記録）、運動日の自動配置、チートデイ、体重グラフ、食事写真",
+    "5週間カレンダー・達成率・AI の週まとめ、Claude との相談と編集できるガイド。Web Push の通知、オフラインでも記録。スマホ・PC のブラウザーで同じ記録（PWA）"
+   ],
+   "stack": [
+    "Lambda (Node.js 22)",
+    "DynamoDB",
+    "S3",
+    "EventBridge",
+    "PWA"
+   ],
+   "repo": "Ksan1333/Kurashi",
+   "icon": "icons/kurashi.png"
+  },
   {
    "id": "taghunt",
    "name": "TagHunt",
