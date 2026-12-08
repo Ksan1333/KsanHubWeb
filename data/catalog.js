@@ -168,7 +168,7 @@ window.KSANHUB_CATALOG = {
     "一覧（data/catalog.js・icons）は、この catalog.json と icons/ から node tools/sync-catalog.mjs で写す（直接は直さない）。新しいアプリには画面の例（data/screens.js）も足す。",
     "リポジトリ：Ksan1333/KsanHubWeb（公開）"
    ],
-   "icon": "icons/hub.png",
+   "icon": "icons/ksanhub-web.png",
    "url": "https://ksan1333.com/",
    "spec": {
     "env": "PC・スマホのブラウザー",
