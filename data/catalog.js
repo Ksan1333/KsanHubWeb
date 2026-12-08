@@ -166,7 +166,7 @@ window.KSANHUB_CATALOG = {
    "features": [
     "年度・案件・工程ごとの作業時間とステップ数、人日・人月換算",
     "レビュー指摘を記録し、次回の確認観点・チェックシートに活かす",
-    "データはこの PC の %USERPROFILE%.ksanhubReviewInsight にだけ置く（ログイン・同期なし）"
+    "データはこの PC の %USERPROFILE%\\.ksanhub\\ReviewInsight にだけ置く（ログイン・同期なし）"
    ],
    "stack": [
     "Tauri 2",
@@ -176,7 +176,7 @@ window.KSANHUB_CATALOG = {
    ],
    "details": [
     "2026-12-07 に Web 版（AWS）から PC 版に切り出した（スマホから使わないため）。画面は Web 版 v2 と同じ。native-v2 ブランチの v2/desktop。",
-    "Web 版のデータは、Web 版の「全データを保存」で書き出し、PC 版の「内容を確認して復元」で読み込む。AWS の Web 版は、移し終えたら片付ける（それまでは残っている）。",
+    "Web 版のデータは、Web 版の「全データを保存」で書き出し、PC 版の「内容を確認して復元」で読み込む。AWS の Web 版は 2026-12-08 に片付けた。",
     "リポジトリ：Ksan1333/ReviewInsight（非公開）"
    ],
    "icon": "icons/reviewinsight.png",
