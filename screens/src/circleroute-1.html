@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="shot" content="width=390,height=844,scale=2">
+<title>CircleRoute 一覧</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 390px; height: 844px; overflow: hidden; background: #F3F4F6; color: #1A1C21; font: 15px/1.5 "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans JP", sans-serif; display: flex; flex-direction: column; }
+  header { height: 56px; background: #2E1E2A; color: #fff; display: flex; align-items: center; gap: 10px; padding: 0 16px; }
+  header b { font-size: 17px; } header .ev { margin-left: auto; font-size: 13px; background: #4A3646; padding: 2px 10px; border-radius: 999px; }
+  .days { display: flex; gap: 6px; padding: 10px 12px 0; }
+  .days div { flex: 1; height: 52px; border-radius: 10px; border: 1px solid #C9CDD4; background: #fff; color: #3C4450; font-size: 14px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.3; }
+  .days div span { font-size: 12px; font-weight: 400; } .days .on { background: #2E1E2A; border-color: #2E1E2A; color: #fff; }
+  main { flex: 1; overflow: hidden; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+  .chips { display: flex; gap: 6px; } .chips div { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #C9CDD4; background: #fff; color: #3C4450; font-size: 14px; font-weight: 700; display: flex; align-items: center; }
+  .chips .on { background: #2E1E2A; border-color: #2E1E2A; color: #fff; }
+  .row { background: #fff; border: 1px solid #E1E4E9; border-radius: 12px; display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 8px; }
+  .chip { width: 48px; height: 44px; border-radius: 10px; font-weight: 700; display: grid; place-items: center; flex: none; }
+  .nm { font-weight: 700; } .nm em { font-style: normal; font-size: 12px; font-weight: 500; color: #B4232A; margin-left: 6px; } .sb { font-size: 13px; color: #5B6270; }
+  nav { height: 64px; background: #fff; border-top: 1px solid #DDE0E5; display: flex; }
+  nav div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #7A808B; font-size: 11px; font-weight: 700; }
+  nav .on { color: #2E1E2A; box-shadow: inset 0 3px 0 #E5484D; }
+</style></head><body>
+<header><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28"><rect width="100" height="100" rx="22" fill="#2E1E2A"/><path d="M0 22 Q0 0 22 0 H40 L0 40 Z" fill="#FF6B6B"/><path d="M31 70 V52 Q31 46 37 46 H51 Q57 46 57 40 V34 Q57 29 62 29 H68" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="70" r="5.5" fill="#2E1E2A" stroke="#fff" stroke-width="4"/><circle cx="44" cy="46" r="5" fill="#fff"/><circle cx="68" cy="29" r="6" fill="#fff"/><circle cx="80" cy="80" r="12" fill="#FF9900" stroke="#2E1E2A" stroke-width="3"/></svg>
+<b>CircleRoute</b><span class="ev">C109</span></header>
+<div class="days"><div class="on">1日目<span>12/29 火</span></div><div>2日目<span>12/30 水</span></div><div>3日目<span>12/31 木</span></div></div><main><div class="chips"><div class="on">すべて</div><div>東</div><div>西</div><div>南</div><div>お気に入りだけ</div></div>
+<p class="sb">7件　優先度のボタンを押すと 金→銀→銅→なし の順に変わります</p>
+<div class="row"><div class="chip" style="background:#F5E3A3;color:#5E4500;border:1.5px solid #D9B648">金</div><div><div class="nm">サークルA<em>1番目</em></div><div class="sb">東 A-03a・創作（漫画）</div></div></div>
+<div class="row"><div class="chip" style="background:#E3E7EC;color:#3C4450;border:1.5px solid #AAB3BF">銀</div><div><div class="nm">サークルB<em>4番目</em></div><div class="sb">東 C-21b・創作（イラスト）</div></div></div>
+<div class="row"><div class="chip" style="background:#F0D9C6;color:#6A3A14;border:1.5px solid #C98E5E">銅</div><div><div class="nm">サークルC<em>6番目</em></div><div class="sb">東 E-40a・評論・情報</div></div></div>
+<div class="row"><div class="chip" style="background:#fff;color:#5B6270;border:1.5px dashed #AEB4BE">＋</div><div><div class="nm">サークルG</div><div class="sb">東 B-15a・創作（小説）</div></div></div>
+<div class="row"><div class="chip" style="background:#F5E3A3;color:#5E4500;border:1.5px solid #D9B648">金</div><div><div class="nm">サークルD<em>2番目</em></div><div class="sb">西 あ-12a・ゲーム</div></div></div>
+<div class="row"><div class="chip" style="background:#fff;color:#5B6270;border:1.5px dashed #AEB4BE">＋</div><div><div class="nm">サークルE</div><div class="sb">西 う-33b・ゲーム</div></div></div>
+<div class="row"><div class="chip" style="background:#E3E7EC;color:#3C4450;border:1.5px solid #AAB3BF">銀</div><div><div class="nm">サークルF<em>5番目</em></div><div class="sb">南 a-08a・鉄道・旅行</div></div></div></main><nav><div class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>一覧</div><div class=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>地図</div><div class=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19a2 2 0 1 0 0-.01M18 5a2 2 0 1 0 0-.01M6 17V11a3 3 0 0 1 3-3h6a3 3 0 0 0 3-3"/></svg>ルート</div><div class=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM10 20v-6h4v6"/></svg>企業</div><div class=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>データ</div></nav></body></html>

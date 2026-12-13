@@ -68,6 +68,24 @@ window.KSANHUB_SCREENS = {
    "frame": "phone"
   }
  ],
+ "circleroute": [
+  {
+   "title": "一覧",
+   "src": "screens/circleroute-1.webp",
+   "w": 780,
+   "h": 1688,
+   "frame": "phone",
+   "note": "設計段階の画面を、架空のサークルで再現しました"
+  },
+  {
+   "title": "地図とルート",
+   "src": "screens/circleroute-2.webp",
+   "w": 780,
+   "h": 1688,
+   "frame": "phone",
+   "note": "島（机の列）をよけて通路を通る巡回ルート。設計段階の画面を再現しました"
+  }
+ ],
  "exitinterview-server": [
   {
    "title": "しくみ",

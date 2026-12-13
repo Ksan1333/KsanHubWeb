@@ -310,6 +310,39 @@ window.KSANHUB_CATALOG = {
    }
   },
   {
+   "id": "circleroute",
+   "name": "CircleRoute",
+   "tagline": "同人誌即売会の会場を、通路に沿った巡回ルートで効率よく回る（自分用）",
+   "kind": "web",
+   "group": "web",
+   "color": "#2E1E2A",
+   "features": [
+    "サークルを CSV か手入力で入れ、日・ホールごとの一覧と検索。優先度（金・銀・銅）をワンタップで付け、企業ブースも同じように扱う",
+    "公式の配置図の画像を背景に、PC でブロックや島の位置をクリックで置く。お気に入りを地図に番号つきで出す",
+    "優先度の高い順・近い順に、島をよけて通路を通る巡回ルートを地図に描く。当日は「訪問済み」「売り切れ」を押すと残りを組み直す",
+    "スマホにデータを入れておけば、会場で電波がなくても全部使える。予備にルート入りの地図を印刷・PDF にできる"
+   ],
+   "stack": [
+    "HTML",
+    "JavaScript",
+    "Service Worker",
+    "IndexedDB",
+    "S3",
+    "CloudFront"
+   ],
+   "details": [
+    "ap-northeast-1（東京）に画面のファイルだけを置く静的なサイト。KsanHub の「AWS に配置」で更新する。",
+    "設計段階（2026-12-13）。いま配置しているのは「準備中」のページで、コミックマーケット109（2026-12-29〜31）に向けて作る。設計は docs/APP_SPECIFICATION.md。",
+    "データ（お気に入り・優先度・地図の点・訪問済み）は端末のブラウザーにだけ置き、AWS には送らない。PC とスマホのあいだは JSON ファイルで渡すので、KsanHub のバックアップの対象にしない。",
+    "リポジトリ：Ksan1333/CircleRoute（非公開）"
+   ],
+   "icon": "icons/circleroute.png",
+   "spec": {
+    "env": "スマホ・PC のブラウザー（ホーム画面に追加して、電波がなくても使う）",
+    "need": "なし（自分用。ログインはない）"
+   }
+  },
+  {
    "id": "mediashelf-go",
    "name": "MediaShelf Go",
    "tagline": "MediaShelf の iPhone 向けの画面（ブラウザーで開く PWA。MediaShelf が配るので、入れるものはない）",
