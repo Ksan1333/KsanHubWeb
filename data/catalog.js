@@ -100,7 +100,8 @@ window.KSANHUB_CATALOG = {
     "開発を手伝う：会話で頼むと、コードの編集を OpenCode に任せ、差分・承認を窓で見る",
     "先回りして知らせる・覚えている・KsanHub のアプリの様子とバックアップを道具で扱う",
     "AI の支出を円で見せ、上限で止める（普段のモデルは DeepSeek）",
-    "完全ローカルの会話 Deneb と習慣の記録 Kurashi（どちらも旧アプリ）を中に持つ。内蔵サーバーは 127.0.0.1 だけで待ち、インターネットには公開しない"
+    "くらし：予定（早見盤に星で出す）・家計簿・日記・リスト・作品感想ノート・工程記録・天気・ひとりごと（自分だけの SNS）を、夜空の見た目のまま 1 か所で記録する",
+    "完全ローカルの会話 Deneb・習慣の記録 Kurashi・工程記録 ReviewInsight（いずれも旧アプリ）を中に持つ。内蔵サーバーは 127.0.0.1 だけで待ち、インターネットには公開しない"
    ],
    "stack": [
     "Tauri 2",
@@ -127,76 +128,17 @@ window.KSANHUB_CATALOG = {
    }
   },
   {
-   "id": "instavault",
-   "name": "InstaVault",
-   "tagline": "許可を得た Instagram アカウントの投稿をローカルに保存・閲覧",
-   "kind": "nsis",
-   "group": "desktop",
-   "color": "#111419",
-   "features": [
-    "ウィンドウ内で Instagram にログインし、投稿・コメント（返信つき）・画像・動画・プロフィールを保存",
-    "本文検索、ユーザー・種別・期間で絞り込み、並べ替え、ブックマーク。投稿は同じ窓のモーダルで開く",
-    "Windows ログイン時に保存済みユーザーの新着だけを、画面に出ない内蔵ブラウザーで自動確認・保存"
-   ],
-   "stack": [
-    ".NET 10",
-    "WPF",
-    "WebView2",
-    "SQLite"
-   ],
-   "details": [
-    "インストーラー（InstaVault-版-Setup.exe）で %LOCALAPPDATA%\\Programs\\InstaVault に入る。",
-    "リポジトリ：Ksan1333/InstaVault（非公開）"
-   ],
-   "icon": "icons/instavault.png",
-   "spec": {
-    "env": "Windows 11（64 ビット）",
-    "need": "WebView2 Runtime（Windows 11 は標準）。Instagram のアカウント（保存してよいアカウントだけを扱う）。.NET は exe に同梱",
-    "optional": "Windows の N／KN エディションでは、動画の再生にメディア機能パック",
-    "guide": "メモリ 8 GB 以上。保存した画像・動画の分の空き（%USERPROFILE%\\.ksanhub\\InstaVault）"
-   }
-  },
-  {
-   "id": "reviewinsight",
-   "name": "ReviewInsight",
-   "tagline": "作業実績とレビュー指摘の記録・分析（PC 版）",
-   "kind": "nsis",
-   "group": "desktop",
-   "color": "#2F75E8",
-   "features": [
-    "年度・案件・工程ごとの作業時間とステップ数、人日・人月換算",
-    "レビュー指摘を記録し、次回の確認観点・チェックシートに活かす",
-    "データはこの PC の %USERPROFILE%\\.ksanhub\\ReviewInsight にだけ置く（ログイン・同期なし）"
-   ],
-   "stack": [
-    "Tauri 2",
-    "Rust",
-    "JavaScript",
-    "SQLite（sql.js）"
-   ],
-   "details": [
-    "2026-12-07 に Web 版（AWS）から PC 版に切り出した（スマホから使わないため）。画面は Web 版 v2 と同じ。native-v2 ブランチの v2/desktop。",
-    "Web 版のデータは、Web 版の「全データを保存」で書き出し、PC 版の「内容を確認して復元」で読み込む。AWS の Web 版は 2026-12-08 に片付けた。",
-    "リポジトリ：Ksan1333/ReviewInsight（非公開）"
-   ],
-   "icon": "icons/reviewinsight.png",
-   "spec": {
-    "env": "Windows 11（64 ビット）",
-    "need": "WebView2 Runtime（Windows 11 は標準）",
-    "guide": "ログインは要らない。データはこの PC の中だけ"
-   }
-  },
-  {
    "id": "notoha",
    "name": "Notoha",
-   "tagline": "ローカルファーストのノート・Webクリップ",
+   "tagline": "ローカルファーストのノート・Webクリップ・Instagram の保存",
    "kind": "nsis",
    "group": "desktop",
    "color": "#D85A30",
    "features": [
     "本文はMarkdown／テキストで保存し、SQLiteは再構築できる索引",
     "内部リンク・バックリンク、Notion風のノートDB表",
-    "Webクリップ（画像ローカル保存）、X投稿保存、Ollamaで要約"
+    "Webクリップ（画像ローカル保存）、X投稿保存、Ollamaで要約",
+    "許可を得た Instagram アカウントの投稿・コメント・画像・動画を保存し、Windows のサインイン時に新着だけを自動で確認（旧 InstaVault。投稿は AI の要約・整理の対象にしない）"
    ],
    "stack": [
     "Tauri 2",
@@ -206,6 +148,7 @@ window.KSANHUB_CATALOG = {
    ],
    "details": [
     "インストーラー（Notoha_版_x64-setup.exe）で入る。",
+    "2026-12-13 に InstaVault を統合した。保存した Instagram の投稿は今までどおり %USERPROFILE%\\.ksanhub\\InstaVault に置く。",
     "リポジトリ：Ksan1333/Notoha（非公開）"
    ],
    "icon": "icons/notoha.png",
@@ -542,6 +485,48 @@ window.KSANHUB_CATALOG = {
   }
  ],
  "ended": [
+  {
+   "id": "instavault",
+   "name": "InstaVault",
+   "tagline": "許可を得た Instagram アカウントの投稿をローカルに保存・閲覧",
+   "status": "Notoha に統合",
+   "version": "v2.8.1",
+   "endedOn": "2026-12-13",
+   "color": "#111419",
+   "features": [
+    "ウィンドウ内で Instagram にログインし、投稿・コメント（返信つき）・画像・動画・プロフィールを保存",
+    "本文検索、ユーザー・種別・期間で絞り込み、並べ替え、ブックマーク。Windows ログイン時に保存済みユーザーの新着だけを自動で確認・保存",
+    "2026-12-13 に Notoha へ統合した（Notoha の左の一覧の Instagram から開く）。保存した投稿は今までどおり %USERPROFILE%\\.ksanhub\\InstaVault に置き、画面は Notoha の見た目にそろえた"
+   ],
+   "stack": [
+    ".NET 10",
+    "WPF",
+    "WebView2",
+    "SQLite"
+   ],
+   "repo": "Ksan1333/InstaVault",
+   "icon": "icons/instavault.png"
+  },
+  {
+   "id": "reviewinsight",
+   "name": "ReviewInsight",
+   "tagline": "作業実績とレビュー指摘の記録・分析",
+   "status": "Altair に統合",
+   "endedOn": "2026-12-13",
+   "color": "#2F75E8",
+   "features": [
+    "年度・案件・工程ごとの作業時間とステップ数、人日・人月換算。レビュー指摘を記録し、次回の確認観点に活かす",
+    "2026-12-13 に Altair へ統合した（Altair の「くらし」の工程記録とリストから使う）。工程は押すだけで記録し、案件は名前だけ・任意。レビュー指摘はやめて、くり返しのチェックリスト（引っかかった回数つき）にした"
+   ],
+   "stack": [
+    "Tauri 2",
+    "Rust",
+    "JavaScript",
+    "SQLite（sql.js）"
+   ],
+   "repo": "Ksan1333/ReviewInsight",
+   "icon": "icons/reviewinsight.png"
+  },
   {
    "id": "kurashi",
    "name": "Kurashi",
