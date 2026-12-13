@@ -200,6 +200,10 @@ img { display: block; }
 .details { margin: 0; padding: 0; list-style: none; }
 .details li { color: #5D6676; margin: 2px 0; overflow-wrap: anywhere; }
 .note { color: var(--faint); margin: 8px 0 0; }
+/* カードの中に出す別の項目（catalog の partOf。Exit Interview の部屋サーバー） */
+.part { border-top: 1px solid var(--card-line); margin-top: 14px; padding-top: 12px; }
+.part-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.part-name { margin: 0; font-size: 15px; font-weight: 600; min-width: 0; }
 .card-actions { border-top: 1px solid #EEF0F4; margin-top: 14px; padding-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
 
 .foot { margin-top: 22px; color: var(--muted); text-align: center; font-size: 13px; }

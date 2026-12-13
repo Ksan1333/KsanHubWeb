@@ -59,11 +59,17 @@
   // ---------- 組と行 ----------
   const apps = catalog.apps || [];
   const ended = catalog.ended || [];
-  const count = apps.filter((a) => a.kind !== 'self' && a.kind !== 'concept').length;
+  // ほかのアプリのカードの中に出すもの（catalog の partOf。Exit Interview の部屋サーバー）は、行を作らない。
+  // 入る先がない・自分自身・2 段の入れ子なら、ふつうの 1 行で出す（PC 版・Android 版と同じ）
+  const parentOf = (a) => a.partOf && a.partOf !== a.id ? apps.find((p) => p.id === a.partOf && !p.partOf) : undefined;
+  const partsOf = (a) => apps.filter((p) => parentOf(p) === a);
+  const listed = apps.filter((a) => !parentOf(a));
+  const shotsOf = (a) => [a, ...partsOf(a)].flatMap((x) => screens[x.id] || []);   // 中に出すものの画面の例も、同じカードに並べる
+  const count = listed.filter((a) => a.kind !== 'self' && a.kind !== 'concept').length;
   document.getElementById('sub').textContent = `アプリ ${count} 本 ・ アプリを押すと、その画面の例が出ます`;
 
-  const groups = (catalog.groups || []).map((g) => ({ ...g, items: apps.filter((a) => a.group === g.id) }));
-  const rest = apps.filter((a) => !(catalog.groups || []).some((g) => g.id === a.group));
+  const groups = (catalog.groups || []).map((g) => ({ ...g, items: listed.filter((a) => a.group === g.id) }));
+  const rest = listed.filter((a) => !(catalog.groups || []).some((g) => g.id === a.group));
   if (rest.length) groups.push({ id: 'other', title: 'そのほか', items: rest });
   if (ended.length) groups.push({ id: 'ended', title: '終了したプロジェクト', items: ended, ended: true });
 
@@ -88,6 +94,7 @@
       box.appendChild(holder);
       const r = { item, holder, open: false, ended: !!g.ended };
       rows.set(item.id, r);
+      if (!r.ended) for (const p of partsOf(item)) rows.set(p.id, r);   // #部屋サーバーの id でも、入っているカードが開く
       renderRow(r);
     }
     list.appendChild(sec);
@@ -102,7 +109,7 @@
   function renderRow(r) {
     const a = r.item;
     const [st, tone] = statusOf(r);
-    const n = r.ended ? 0 : (screens[a.id] || []).length;
+    const n = r.ended ? 0 : shotsOf(a).length;
     const version = r.ended ? [a.version, a.endedOn ? `${a.endedOn} に終了` : ''].filter(Boolean).join(' ・ ') : '';
     const row = el(`<button type="button" class="row${r.ended ? ' ended' : ''}" aria-expanded="false" title="${r.ended ? 'クリックで説明を表示' : 'クリックで画面の例と詳しい説明を表示'}">
       ${icon(a)}
@@ -141,14 +148,23 @@
   }
 
   // ---------- カード ----------
+  // 特徴・技術・使うのに必要なもの・補足
+  function infoHtml(a, details) {
+    const spec = a.spec ? [['動く環境', a.spec.env], ['必須', a.spec.need], ['任意', a.spec.optional], ['目安', a.spec.guide]].filter(([, t]) => t) : [];
+    return `${a.features?.length ? `<ul class="features">${a.features.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
+      ${a.stack?.length ? `<ul class="stack">${a.stack.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
+      ${spec.length ? `<div class="spec"><div class="spec-title">使うのに必要なもの</div>${spec.map(([l, t]) => `<div class="spec-row"><span class="spec-label">${l}</span><span class="spec-text">${esc(t)}</span></div>`).join('')}</div>` : ''}
+      ${details.length ? `<ul class="details">${details.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}`;
+  }
+
   function renderCard(r) {
     const a = r.item;
     const [st, tone] = statusOf(r);
-    const shots = r.ended ? [] : (screens[a.id] || []);
+    const shots = r.ended ? [] : shotsOf(a);
     const first = shots[0];
     const tall = first && first.frame === 'phone';
-    const spec = a.spec ? [['動く環境', a.spec.env], ['必須', a.spec.need], ['任意', a.spec.optional], ['目安', a.spec.guide]].filter(([, t]) => t) : [];
     const details = r.ended ? (a.repo ? [`リポジトリ：${a.repo}`] : []) : (a.details || []);
+    const parts = r.ended ? [] : partsOf(a);
     const card = el(`<article class="card${r.ended ? ' ended-card' : ''}" aria-label="${esc(a.name)}">
       <button type="button" class="card-head" aria-expanded="true" title="クリックで閉じる">
         ${icon(a)}
@@ -161,10 +177,8 @@
       <div class="card-body${shots.length ? (tall ? ' tall' : '') : ' noshots'}">
         ${shots.length ? '<div class="shots"></div>' : ''}
         <div class="info">
-          ${a.features?.length ? `<ul class="features">${a.features.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
-          ${a.stack?.length ? `<ul class="stack">${a.stack.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
-          ${spec.length ? `<div class="spec"><div class="spec-title">使うのに必要なもの</div>${spec.map(([l, t]) => `<div class="spec-row"><span class="spec-label">${l}</span><span class="spec-text">${esc(t)}</span></div>`).join('')}</div>` : ''}
-          ${details.length ? `<ul class="details">${details.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}
+          ${infoHtml(a, details)}
+          ${parts.map((p) => `<section class="part"><div class="part-head"><h3 class="part-name">${esc(p.name)}</h3>${pill(...(STATUS[p.kind] || ['', 'none']))}</div>${infoHtml(p, p.details || [])}</section>`).join('')}
           ${!shots.length && !r.ended ? '<p class="note">このアプリの画面の例はまだありません。</p>' : ''}
         </div>
       </div>

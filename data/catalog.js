@@ -235,7 +235,7 @@ window.KSANHUB_CATALOG = {
     "Jetpack Compose"
    ],
    "details": [
-    "APK は Ksan1333/ExitInterview の Release に置き、KsanHub の Android 版で入れる・更新する。2 人は「遊ぶ」で同じ合言葉を入れてつながる。部屋サーバーは ap-northeast-1（東京）に配置し、KsanHub の「AWS に配置」で更新する（初めての配置だけ CloudShell）。",
+    "APK は Ksan1333/ExitInterview の Release に置き、KsanHub の Android 版で入れる・更新する。2 人は「遊ぶ」で同じ合言葉を入れてつながる。部屋サーバーは ap-northeast-1（東京）に配置し、KsanHub の「AWS に配置」で更新する（初めての配置も同じ）。",
     "リポジトリ：Ksan1333/ExitInterview（公開）"
    ],
    "icon": "icons/exitinterview.png",
@@ -381,6 +381,7 @@ window.KSANHUB_CATALOG = {
    "tagline": "2人用脱出ゲーム Exit Interview の部屋サーバー",
    "kind": "web",
    "group": "web",
+   "partOf": "exitinterview",
    "color": "#2E4A49",
    "features": [
     "2人用脱出ゲーム Exit Interview（Android）の部屋サーバー。2人が同じ合言葉を入れると同じ部屋に入れ、2台の進み具合をそろえる",
