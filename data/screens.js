@@ -75,7 +75,8 @@ window.KSANHUB_SCREENS = {
    "w": 780,
    "h": 1688,
    "frame": "phone",
-   "note": "設計段階の画面を、架空のサークルで再現しました"
+   "real": true,
+   "note": "本物の画面に、見本の架空のデータを入れて撮りました"
   },
   {
    "title": "地図とルート",
@@ -83,7 +84,17 @@ window.KSANHUB_SCREENS = {
    "w": 780,
    "h": 1688,
    "frame": "phone",
-   "note": "島（机の列）をよけて通路を通る巡回ルート。設計段階の画面を再現しました"
+   "real": true,
+   "note": "島（机の列）をよけて通路を通る巡回ルート。本物の画面に、見本の架空のデータを入れて撮りました"
+  },
+  {
+   "title": "ルート",
+   "src": "screens/circleroute-3.webp",
+   "w": 780,
+   "h": 1688,
+   "frame": "phone",
+   "real": true,
+   "note": "訪問済み・売り切れを押すと残りを組み直します。本物の画面に、見本の架空のデータを入れて撮りました"
   }
  ],
  "exitinterview-server": [
