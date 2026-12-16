@@ -229,7 +229,7 @@ window.KSANHUB_SCREENS = {
    "note": "アプリの見本のライブラリ（架空）で描いた本物の画面です"
   },
   {
-   "title": "集める（YouTube）",
+   "title": "作る（生成）",
    "src": "screens/mediashelf-4.webp",
    "w": 1280,
    "h": 800,

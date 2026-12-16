@@ -22,7 +22,7 @@ window.KSANHUB_CATALOG = {
   {
    "id": "mediashelf",
    "name": "MediaShelf",
-   "tagline": "作品単位のローカルメディア棚。サイトからの収集も（MediaPick を統合）",
+   "tagline": "作品単位のローカルメディア棚。サイトからの収集と、画像・動画の生成も（MediaPick・Kiln を統合）",
    "kind": "velopack",
    "group": "desktop",
    "color": "#6A48F5",
@@ -31,8 +31,10 @@ window.KSANHUB_CATALOG = {
     "フォルダ走査で作品を自動判定、内蔵の再生・閲覧",
     "集める：登録したサイトで選んでまとめて保存。保存した作品は再走査なしでライブラリと新着の整理へ。YouTube の再生リストから未保存の動画だけを yt-dlp で保存",
     "作者別：サイトのアカウントと手元の作品を同じ作者としてまとめ、全部保存・サイトの新着まで 1 画面で",
+    "作る（Kiln を統合）：ローカルの ComfyUI で画像・動画を生成し、採用したものをライブラリに入れる。Civitai・Hugging Face からモデルを探して正しいフォルダへ置く。GPU が熱いときは待つ",
+    "コミケモード：お気に入りのサークルを、カットと配置図で見て、印とメモを付ける。作者別への登録もまとめて",
     "整理計画とジャーナル。元のファイルは変更しない",
-    "スマホから見る（開発中。MediaRelay を統合）：常駐のサーバーで、iPhone のブラウザー（MediaShelf Go）と MediaShelf Pocket から棚の漫画を読む。巻をシリーズにまとめ、保存して外でも読める"
+    "スマホから見る（MediaRelay を統合）：常駐のサーバーで、iPhone のブラウザー（MediaShelf Go）と MediaShelf Pocket から棚の漫画を読む。公開したフォルダーの中も見られる。巻をシリーズにまとめ、保存して外でも読める"
    ],
    "stack": [
     ".NET 10",
@@ -41,51 +43,23 @@ window.KSANHUB_CATALOG = {
     "libmpv",
     "WebView2",
     "yt-dlp",
+    "Rust（生成エンジン）",
+    "ComfyUI",
+    "Civitai",
+    "Hugging Face",
     "Velopack"
    ],
    "details": [
-    "インストーラーは Velopack（%LOCALAPPDATA%\\MediaShelf に入る）。MediaPick は 2026-11-12 に「集める」「作者別」として取り込んだ。",
+    "インストーラーは Velopack（%LOCALAPPDATA%\\MediaShelf に入る）。MediaPick は 2026-11-12 に「集める」「作者別」として、Kiln は 2026-12-16（4.0.0）に「作る」として取り込んだ。",
+    "作るは、生成エンジン（インストーラーに入っている別のプログラム）を必要なときだけ起動し、生成は ComfyUI に任せる。MediaShelf を開いただけでは GPU を使わない。Kiln を開いている間は、生成エンジンを起動しない。",
     "リポジトリ：Ksan1333/MediaShelf（非公開）"
    ],
    "icon": "icons/mediashelf.png",
    "spec": {
     "env": "Windows 11（64 ビット）",
     "need": ".NET 10 デスクトップランタイム（インストーラーが入れる）。WebView2 Runtime（Windows 11 は標準）",
-    "optional": "yt-dlp・ffmpeg（集める・YouTube の保存。設定のボタンで入れる）",
-    "guide": "メモリ 8 GB 以上。作品を置くドライブに、作品の分の空き。動画の再生は GPU の動画支援があると軽い"
-   }
-  },
-  {
-   "id": "kiln",
-   "name": "Kiln",
-   "tagline": "ローカル ComfyUI 向け画像生成の出力支援",
-   "kind": "nsis",
-   "group": "desktop",
-   "color": "#B8673F",
-   "features": [
-    "依頼文からプロンプトを作り、品質タグとネガティブをベースモデル別に補う",
-    "目標枚数そろうまで自動で焼成し、破綻した画像は除外。GPU が熱いときやメモリが足りないときは待つ（Basho と GPU を分け合う）",
-    "Civitai・Hugging Face からモデルを探して ComfyUI の正しいフォルダへ自動配置。Kiln を開くと ComfyUI も自動で起動"
-   ],
-   "stack": [
-    "Tauri 2",
-    "React",
-    "Rust",
-    "SQLite",
-    "ComfyUI",
-    "Civitai",
-    "Hugging Face"
-   ],
-   "details": [
-    "Kiln 自体は推論せず、生成は ComfyUI に任せる。Kiln を開くと ComfyUI も起動し、閉じるときは Kiln が起動した分を止める。外への通信は Civitai・Hugging Face と、ComfyUI・Ollama を入れるときの公式の GitHub Releases だけ。",
-    "リポジトリ：Ksan1333/Kiln（非公開）"
-   ],
-   "icon": "icons/kiln.png",
-   "spec": {
-    "env": "Windows 11（64 ビット）",
-    "need": "ComfyUI（127.0.0.1:8188 で動かす。設定の「ComfyUI を入れる」で公式のポータブル版を入れられる）",
-    "optional": "Ollama か LM Studio（本文づくり・言葉で直して焼き直す）、ComfyUI-WD14-Tagger（タグ判定。ComfyUI に自分で入れる）",
-    "guide": "NVIDIA の GPU で VRAM 8 GB 以上（SDXL 系のモデルのとき）。GPU の温度・負荷の見張りは NVIDIA だけ。GPU がなくても CPU で動くが、とても遅い。メモリ 16 GB 以上、モデルを置く SSD に数十 GB の空き"
+    "optional": "yt-dlp・ffmpeg（集める・YouTube の保存。設定のボタンで入れる）。作る（画像・動画の生成）には ComfyUI（「準備」の画面で公式のポータブル版を入れられる）と、言葉で直すときなどに Ollama か LM Studio",
+    "guide": "メモリ 8 GB 以上。作品を置くドライブに、作品の分の空き。動画の再生は GPU の動画支援があると軽い。作るには NVIDIA の GPU で VRAM 8 GB 以上、メモリ 16 GB 以上、モデルを置く SSD に数十 GB の空き"
    }
   },
   {
@@ -320,7 +294,8 @@ window.KSANHUB_CATALOG = {
    "features": [
     "PC の棚の漫画を、登録したフォルダーからたどって読む。シリーズと巻をまとめ、巻ごとに読んで、端で隣の巻へ移る。続きから・しおり",
     "端末にダウンロードして、外でも PC なしで読む（長押しのメニューから）",
-    "転送：PC の公開フォルダーの写真・動画を見る・撮影日時を変えずに保存する、スマホから PC へ送る（MediaRelay の Web の画面を移した）"
+    "フォルダー：PC の公開フォルダーをたどり、写真・動画・漫画・PDF・音声を見る・保存する。転送：スマホから PC へ撮影日時を変えずに送る（MediaRelay の Web の画面を移した）",
+    "コミケモード：PC で取り込んだお気に入りのサークルと配置図を見る。端末に保存して、電波がなくても見られる"
    ],
    "stack": [
     "HTML",
@@ -486,6 +461,31 @@ window.KSANHUB_CATALOG = {
   }
  ],
  "ended": [
+  {
+   "id": "kiln",
+   "name": "Kiln",
+   "tagline": "ローカル ComfyUI 向け画像生成の出力支援",
+   "status": "MediaShelf に統合",
+   "version": "v2.6.2",
+   "endedOn": "2026-12-16",
+   "color": "#B8673F",
+   "features": [
+    "依頼文からプロンプトを作り、品質タグとネガティブをベースモデル別に補う。目標枚数そろうまで自動で生成し、破綻した画像は除外。GPU が熱いときやメモリが足りないときは待つ",
+    "Civitai・Hugging Face からモデルを探して ComfyUI の正しいフォルダへ自動配置",
+    "2026-12-16 に MediaShelf 4.0.0 の「作る」として統合した。生成の記録・画像・設定は今までの場所（.ksanhub の Kiln）のまま使い、バックアップは MediaShelf の項目で取る"
+   ],
+   "stack": [
+    "Tauri 2",
+    "React",
+    "Rust",
+    "SQLite",
+    "ComfyUI",
+    "Civitai",
+    "Hugging Face"
+   ],
+   "repo": "Ksan1333/Kiln",
+   "icon": "icons/kiln.png"
+  },
   {
    "id": "circleroute",
    "name": "CircleRoute",
