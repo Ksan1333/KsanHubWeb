@@ -1,5 +1,5 @@
 // KsanHub（Web 版）: PC 版の「アプリ」タブと同じ一覧。行を押すとその場でカードに開き、アプリの画面の例を出す。
-// 一覧は data/catalog.js（scoop-bucket の catalog.json から tools/sync-catalog.mjs で写したもの）、
+// 一覧は data/catalog.js（KsanHub の catalog.json から tools/sync-catalog.mjs で写したもの）、
 // 画面の例は data/screens.js（アプリの id ごとの画面の並び）。インストールなどの操作はない（見るだけ）。
 (() => {
   'use strict';

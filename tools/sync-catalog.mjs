@@ -1,6 +1,6 @@
-// KsanHub（PC 版・Android 版）の一覧（scoop-bucket の catalog.json と icons/）から、Web 版で見せる分だけを写す。
-// 使い方: node tools/sync-catalog.mjs [--from <scoop-bucket の clone>] [--check]
-//   --from を省くと ../KsanHub、../scoop-bucket の順に探す（この PC では Documents\Claude\KsanHub が scoop-bucket の clone）。
+// KsanHub（PC 版・Android 版）の一覧（KsanHub の catalog.json と icons/）から、Web 版で見せる分だけを写す。
+// 使い方: node tools/sync-catalog.mjs [--from <KsanHub の clone>] [--check]
+//   --from を省くと ../KsanHub を使う。
 //   --check は書き換えず、写した結果が今のファイルと違えば終了コード 1 で知らせる。
 // 公開ページなので、配置・バックアップ・インストール先などの項目は写さない（下の PICK にあるものだけ）。
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, copyFileSync } from 'node:fs';
@@ -11,10 +11,10 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const check = args.includes('--check');
 const fromIdx = args.indexOf('--from');
-const candidates = fromIdx >= 0 ? [args[fromIdx + 1]] : [process.env.KSANHUB_REPO, '../KsanHub', '../scoop-bucket'];
+const candidates = fromIdx >= 0 ? [args[fromIdx + 1]] : [process.env.KSANHUB_REPO, '../KsanHub'];
 const src = candidates.filter(Boolean).map((p) => resolve(root, p)).find((p) => existsSync(join(p, 'catalog.json')));
 if (!src) {
-  console.error('scoop-bucket の clone が見つかりません。--from <フォルダー> で指定してください。');
+  console.error('KsanHub の clone が見つかりません。--from <フォルダー> で指定してください。');
   process.exit(2);
 }
 
@@ -44,7 +44,7 @@ const ended = (catalog.ended ?? []).map((e) => {
 const groups = (catalog.groups ?? []).map((g) => pick(g, ['id', 'title']));
 
 const body = JSON.stringify({ groups, apps, ended }, null, 1);
-const text = `// 自動生成（node tools/sync-catalog.mjs）。直接は直さない。元は Ksan1333/scoop-bucket の catalog.json\nwindow.KSANHUB_CATALOG = ${body};\n`;
+const text = `// 自動生成（node tools/sync-catalog.mjs）。直接は直さない。元は Ksan1333/KsanHub の catalog.json\nwindow.KSANHUB_CATALOG = ${body};\n`;
 const out = join(root, 'data', 'catalog.js');
 const iconDir = join(root, 'icons');
 

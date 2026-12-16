@@ -1,4 +1,4 @@
-// 自動生成（node tools/sync-catalog.mjs）。直接は直さない。元は Ksan1333/scoop-bucket の catalog.json
+// 自動生成（node tools/sync-catalog.mjs）。直接は直さない。元は Ksan1333/KsanHub の catalog.json
 window.KSANHUB_CATALOG = {
  "groups": [
   {
@@ -474,7 +474,7 @@ window.KSANHUB_CATALOG = {
    ],
    "details": [
     "Release のインストーラー（KsanHub-版-Setup.exe）で %LOCALAPPDATA%\\Programs\\KsanHub に入る（管理者権限は不要）。知り合いに配る「配布版」では、Web（AWS）のアプリとこの一覧を出さない。",
-    "リポジトリ：Ksan1333/scoop-bucket（非公開）"
+    "リポジトリ：Ksan1333/KsanHub（非公開）"
    ],
    "icon": "icons/hub.png",
    "spec": {

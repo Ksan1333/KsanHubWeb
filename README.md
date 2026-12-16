@@ -15,20 +15,20 @@ KsanHub のアプリ一覧を、ブラウザーで見られるようにしたペ
 | 場所 | 中身 |
 |---|---|
 | `index.html`・`assets/` | ページ本体（HTML・CSS・JS。ビルドなし） |
-| `data/catalog.js` | 一覧。`Ksan1333/scoop-bucket` の `catalog.json` から、公開してよい項目だけを写したもの（**自動生成。直接は直さない**） |
-| `icons/` | アプリのアイコン（scoop-bucket の `icons/` から写したもの） |
+| `data/catalog.js` | 一覧。`Ksan1333/KsanHub` の `catalog.json` から、公開してよい項目だけを写したもの（**自動生成。直接は直さない**） |
+| `icons/` | アプリのアイコン（KsanHub の `icons/` から写したもの） |
 | `data/screens.js` | 画面の例の並び（アプリの id ごと。画像・題・枠の種類） |
 | `screens/*.webp` | 画面の例の画像 |
 | `screens/src/*.html` | 再現した画面の元の HTML（架空のデータ）。`_photo.js` は架空の写真を描く部品 |
-| `tools/sync-catalog.mjs` | scoop-bucket の一覧を写す |
+| `tools/sync-catalog.mjs` | KsanHub の一覧を写す |
 | `tools/shoot.mjs` | `screens/src/*.html` を描いて画像にする。ほかで撮った PNG を画像にもする |
 
 ## 一覧を直したとき
 
-アプリの説明・アイコンは scoop-bucket（PC 版・Android 版の KsanHub と同じもの）で直し、そのあとこのリポジトリに写します。
+アプリの説明・アイコンは KsanHub（PC 版・Android 版の KsanHub と同じもの）で直し、そのあとこのリポジトリに写します。
 
 ```bash
-node tools/sync-catalog.mjs            # ../KsanHub（scoop-bucket の clone）から写す。別の場所なら --from <フォルダー>
+node tools/sync-catalog.mjs            # ../KsanHub（KsanHub の clone）から写す。別の場所なら --from <フォルダー>
 node tools/sync-catalog.mjs --check    # 写した内容が今の catalog.json と同じか確かめるだけ
 ```
 
