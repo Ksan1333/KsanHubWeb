@@ -472,7 +472,7 @@ window.KSANHUB_CATALOG = {
    "features": [
     "依頼文からプロンプトを作り、品質タグとネガティブをベースモデル別に補う。目標枚数そろうまで自動で生成し、破綻した画像は除外。GPU が熱いときやメモリが足りないときは待つ",
     "Civitai・Hugging Face からモデルを探して ComfyUI の正しいフォルダへ自動配置",
-    "2026-12-16 に MediaShelf 4.0.0 の「作る」として統合した。生成の記録・画像・設定は今までの場所（.ksanhub の Kiln）のまま使い、バックアップは MediaShelf の項目で取る"
+    "2026-12-16 に MediaShelf 4.0.0 の「作る」として統合した。生成の記録・画像・設定は MediaShelf のデータの中（.ksanhub の MediaShelf\\create。4.0.0 までは Kiln）に置き、バックアップは MediaShelf の項目で取る"
    ],
    "stack": [
     "Tauri 2",
