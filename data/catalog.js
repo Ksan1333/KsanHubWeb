@@ -122,7 +122,7 @@ window.KSANHUB_CATALOG = {
    ],
    "details": [
     "インストーラー（Notoha_版_x64-setup.exe）で入る。",
-    "2026-12-13 に InstaVault を統合した。保存した Instagram の投稿は、2.0.1 から Notoha のデータの中（%USERPROFILE%\\.ksanhub-local\\Notoha\\instagram）に置く。InstaVault のデータは、起動したときに自動で移す。",
+    "2026-12-13 に InstaVault を統合した。保存した Instagram の投稿は、2.0.1 から Notoha のデータの中（instagram フォルダー）に置く。InstaVault のデータは、起動したときに自動で移す。",
     "リポジトリ：Ksan1333/Notoha（非公開）"
    ],
    "icon": "icons/notoha.png",
@@ -130,7 +130,7 @@ window.KSANHUB_CATALOG = {
     "env": "Windows 11（64 ビット）",
     "need": "WebView2 Runtime（Windows 11 は標準）",
     "optional": "Ollama（AI 要約・AI タグ。設定の「Ollama を入れる」で入れられる）",
-    "guide": "メモリ 8 GB 以上。データは %USERPROFILE%\\.ksanhub-local\\Notoha に置くので、そこが SSD だと速い。AI を使うならモデルの分の空き（数 GB）と GPU があると速い"
+    "guide": "メモリ 8 GB 以上。データは %USERPROFILE%\\.ksanhub\\Notoha（2.0.1 までは %USERPROFILE%\\.ksanhub-local\\Notoha）に置くので、そこが SSD だと速い。AI を使うならモデルの分の空き（数 GB）と GPU があると速い"
    }
   },
   {
