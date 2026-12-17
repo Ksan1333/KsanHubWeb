@@ -605,7 +605,7 @@ window.KSANHUB_CATALOG = {
    "features": [
     "Hugging Face の GGUF を検索し、自分の GPU で動くかを判定してから導入。会話は手元の SQLite にだけ保存（検索・タグ・分岐・書き出し）。分岐は会話の星図で見て切り替える",
     "同じ入力を 2 つのモデルへ送って並べて比べ、評価を記録。日本語の問題を自動で解かせて点数と速度を記録",
-    "2026-12-07 に Altair へ統合した（Altair の窓のサイドバーの Deneb から開く）。データは今までどおり %USERPROFILE%.ksanhubDeneb で、Altair の機能とは混ぜない"
+    "2026-12-07 に Altair へ統合した（Altair の窓のサイドバーの Deneb から開く）。データは Altair のデータの中（%USERPROFILE%\\.ksanhub\\Altair\\deneb。Altair 0.9.0 までは .ksanhub\\Deneb）に置き、Altair の機能とは混ぜない"
    ],
    "stack": [
     "Tauri 2",
