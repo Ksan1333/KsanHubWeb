@@ -209,8 +209,8 @@ window.KSANHUB_CATALOG = {
     "Jetpack Compose"
    ],
    "details": [
-    "APK は Ksan1333/ExitInterview の Release に置き、KsanHub の Android 版で入れる・更新する。2 人は「遊ぶ」で同じ合言葉を入れてつながる。部屋サーバーは ap-northeast-1（東京）に配置し、KsanHub の「AWS に配置」で更新する（初めての配置も同じ）。",
-    "リポジトリ：Ksan1333/ExitInterview（公開）"
+    "APK は公開の Ksan1333/ExitInterview-releases に置き、KsanHub の Android 版で入れる・更新する。2 人は「遊ぶ」で同じ合言葉を入れてつながる。部屋サーバーは ap-northeast-1（東京）に配置し、KsanHub の「AWS に配置」で更新する（初めての配置も同じ）。",
+    "リポジトリ：Ksan1333/ExitInterview（非公開）"
    ],
    "icon": "icons/exitinterview.png",
    "spec": {
