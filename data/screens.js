@@ -432,5 +432,47 @@ window.KSANHUB_SCREENS = {
    "frame": "phone",
    "note": "開発中のため、設計の試作品を架空のデータで描いた画面です"
   }
+ ],
+ "amanogawa": [
+  {
+   "title": "到着の社",
+   "src": "screens/amanogawa-1.webp",
+   "w": 854,
+   "h": 480,
+   "frame": "window",
+   "windowTitle": "Minecraft",
+   "real": true,
+   "note": "自動プレイで撮った本物の画面です"
+  },
+  {
+   "title": "モブ",
+   "src": "screens/amanogawa-2.webp",
+   "w": 854,
+   "h": 480,
+   "frame": "window",
+   "windowTitle": "Minecraft",
+   "real": true,
+   "note": "自動プレイで撮った本物の画面です（見やすいように並べています）"
+  },
+  {
+   "title": "夜の星の川",
+   "src": "screens/amanogawa-3.webp",
+   "w": 854,
+   "h": 480,
+   "frame": "window",
+   "windowTitle": "Minecraft",
+   "real": true,
+   "note": "自動プレイで撮った本物の画面です"
+  }
+ ],
+ "mendedsky": [
+  {
+   "title": "天空の世界",
+   "src": "screens/mendedsky-1.webp",
+   "w": 1280,
+   "h": 720,
+   "frame": "bare",
+   "note": "開発中のため、設計の3Dの絵です（ゲームの画面ではありません）"
+  }
  ]
 };

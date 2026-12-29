@@ -136,6 +136,66 @@ window.KSANHUB_CATALOG = {
    }
   },
   {
+   "id": "amanogawa",
+   "name": "Amanogawa（天の川）",
+   "tagline": "七夕と天の川の世界を足す Minecraft の MOD",
+   "kind": "concept",
+   "statusLabel": "Minecraft の MOD",
+   "group": "desktop",
+   "color": "#16204A",
+   "features": [
+    "竹の枠に水を張り、五色の短冊で作った笹飾りを使うと、天の川の世界への入口が開く",
+    "星の水が流れる川、笹の原、天の牧など 8 つの地域がある決まった地図。夜は空に天の川の帯と流れ星",
+    "触れると色ごとの願いがかなう願い短冊、群れで突進する星牛、しめ縄の柱に突進させて倒すボスの牛鬼"
+   ],
+   "stack": [
+    "Java 21",
+    "NeoForge",
+    "Gradle"
+   ],
+   "details": [
+    "「起動」で、開発用のフォルダーから MOD 入りの Minecraft がそのまま開く。試すときはチートを許可したワールドで /amanogawa kit（入口の材料）・go（すぐ行く）・gyuki（ボスの前へ）・back（帰る）。",
+    "開発中で、まだ配っていない。",
+    "リポジトリ：Ksan1333/Amanogawa（非公開）"
+   ],
+   "icon": "icons/amanogawa.png",
+   "spec": {
+    "env": "Windows 11（64 ビット）。Minecraft Java 版 1.21.1・NeoForge 21.1",
+    "need": "JDK 17 以上（ゲームに使う Java 21 と Minecraft は、初めて起動したときに自動で入る）",
+    "guide": "メモリ 8 GB 以上"
+   }
+  },
+  {
+   "id": "mendedsky",
+   "name": "Mended Sky（空は直りました）",
+   "tagline": "裂けた空と、それを縫う手の世界を足す Minecraft の MOD",
+   "kind": "concept",
+   "statusLabel": "Minecraft の MOD",
+   "group": "desktop",
+   "color": "#4A1F2B",
+   "features": [
+    "地上に立つ「天の杭」の根元で眠ると、空の裂けた天空の世界へ昇る",
+    "66 の島をれんがの橋でつないだ世界。10 の地域に、それぞれの決まりがある",
+    "裂け目は日ごとに縫われて減っていく。残りの数で、地上の様子も変わる"
+   ],
+   "stack": [
+    "Java 21",
+    "NeoForge",
+    "Gradle"
+   ],
+   "details": [
+    "「起動」で、開発用のフォルダーから MOD 入りの Minecraft がそのまま開く。試すときはチートを許可したワールドで /mendedsky rise（すぐ昇る）・wake（戻る）・region（地域へ行く）。",
+    "開発中で、まだ配っていない。",
+    "リポジトリ：Ksan1333/MendedSky（非公開）"
+   ],
+   "icon": "icons/mendedsky.png",
+   "spec": {
+    "env": "Windows 11（64 ビット）。Minecraft Java 版 1.21.1・NeoForge 21.1",
+    "need": "JDK 17 以上（ゲームに使う Java 21 と Minecraft は、初めて起動したときに自動で入る）",
+    "guide": "メモリ 8 GB 以上"
+   }
+  },
+  {
    "id": "cablecheck",
    "name": "CableCheck",
    "tagline": "ケーブル・充電器の性能チェックと断捨離の記録",
