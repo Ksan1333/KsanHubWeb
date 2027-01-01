@@ -140,14 +140,24 @@ window.KSANHUB_SCREENS = {
  ],
  "ap-lab": [
   {
-   "title": "目次",
+   "title": "今日の問題",
    "src": "screens/ap-lab-1.webp",
    "w": 1600,
    "h": 1000,
    "frame": "browser",
    "real": true,
-   "url": "https://ksan1333.github.io/ap-lab/",
-   "note": "公開しているページそのものです"
+   "url": "https://ap.ksan1333.com/",
+   "note": "公開しているページに、見本の記録（架空）を入れて撮りました。番号の赤い点は、前にまちがえた問題の復習です"
+  },
+  {
+   "title": "進捗",
+   "src": "screens/ap-lab-5.webp",
+   "w": 1600,
+   "h": 1000,
+   "frame": "browser",
+   "real": true,
+   "url": "https://ap.ksan1333.com/#/?tab=progress",
+   "note": "23 分野ごとに、上のバーがカバー率、下のバーが正答率です（見本の記録）"
   },
   {
    "title": "インターネット実験室",
@@ -156,7 +166,7 @@ window.KSANHUB_SCREENS = {
    "h": 1000,
    "frame": "browser",
    "real": true,
-   "url": "https://ksan1333.github.io/ap-lab/#/lab/network",
+   "url": "https://ap.ksan1333.com/#/lab/network",
    "note": "「次へ」でパケットを 1 つずつ進めたところです。左に実験室の一覧と手順、右にステップの詳細（公開しているページそのもの）"
   },
   {
@@ -166,8 +176,17 @@ window.KSANHUB_SCREENS = {
    "h": 1000,
    "frame": "browser",
    "real": true,
-   "url": "https://ksan1333.github.io/ap-lab/#/lab/network",
+   "url": "https://ap.ksan1333.com/#/lab/network",
    "note": "ここまでのやり取りを時間の順に並べた図に切り替えたところです（公開しているページそのもの）"
+  },
+  {
+   "title": "スマホ（進捗）",
+   "src": "screens/ap-lab-6.webp",
+   "w": 780,
+   "h": 1688,
+   "frame": "phone",
+   "real": true,
+   "note": "スマホの幅では、メニューが画面の下に並びます（見本の記録）"
   },
   {
    "title": "スマホ（インターネット実験室）",
